@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Nav_Live.Content" xml:space="preserve"><value>Live</value></data>
+  <data name="Nav_Reports.Content" xml:space="preserve"><value>Reports</value></data>
+  <data name="Nav_Device.Content" xml:space="preserve"><value>My device</value></data>
+  <data name="Nav_Settings.Content" xml:space="preserve"><value>Price and settings</value></data>
+  <data name="Widget_Today.Text" xml:space="preserve"><value>Cost today</value></data>
+  <data name="Widget_Price.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Set electricity price</value></data>
+  <data name="Widget_Price.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Set electricity price</value></data>
+  <data name="Widget_Open.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Open WattCost</value></data>
+  <data name="Widget_Open.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open WattCost</value></data>
+  <data name="Widget_Close.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Close widget</value></data>
+  <data name="Widget_Close.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Close widget</value></data>
+  <data name="NoService_Title.Text" xml:space="preserve"><value>The measuring service isn't running</value></data>
+  <data name="NoService_Body.Text" xml:space="preserve"><value>WattCost measures power with a Windows service named "WattCost". Restart the computer, or reinstall WattCost if this message stays.</value></data>
+  <data name="PriceMissing.Title" xml:space="preserve"><value>Set your electricity price</value></data>
+  <data name="PriceMissing.Message" xml:space="preserve"><value>Energy is already being counted. Costs appear once you enter the price of one kWh.</value></data>
+  <data name="PriceMissing_Set.Content" xml:space="preserve"><value>Set price</value></data>
+  <data name="Live_Today.Text" xml:space="preserve"><value>Today</value></data>
+  <data name="Live_Month.Text" xml:space="preserve"><value>This month</value></data>
+  <data name="Live_Parts.Text" xml:space="preserve"><value>Where the power goes</value></data>
+  <data name="Reports_Title.Text" xml:space="preserve"><value>Reports</value></data>
+  <data name="Export_Excel.Content" xml:space="preserve"><value>Save as Excel</value></data>
+  <data name="Export_Pdf.Content" xml:space="preserve"><value>Save as PDF</value></data>
+  <data name="Range_Today.Content" xml:space="preserve"><value>Today</value></data>
+  <data name="Range_Week.Content" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="Range_Month.Content" xml:space="preserve"><value>This month</value></data>
+  <data name="Range_Year.Content" xml:space="preserve"><value>This year</value></data>
+  <data name="Report_From.Header" xml:space="preserve"><value>From</value></data>
+  <data name="Report_To.Header" xml:space="preserve"><value>To</value></data>
+  <data name="Report_Grouping.Header" xml:space="preserve"><value>Show by</value></data>
+  <data name="Group_Hour.Content" xml:space="preserve"><value>Hour</value></data>
+  <data name="Group_Day.Content" xml:space="preserve"><value>Day</value></data>
+  <data name="Group_Month.Content" xml:space="preserve"><value>Month</value></data>
+  <data name="Figure_Cost.Text" xml:space="preserve"><value>Total cost</value></data>
+  <data name="Figure_Energy.Text" xml:space="preserve"><value>Energy</value></data>
+  <data name="Figure_Average.Text" xml:space="preserve"><value>Average power</value></data>
+  <data name="Figure_Margin.Text" xml:space="preserve"><value>Error margin</value></data>
+  <data name="Chart_Usage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Energy chart. The table below has the same values.</value></data>
+  <data name="Head_Time.Text" xml:space="preserve"><value>Date and time</value></data>
+  <data name="Head_Hours.Text" xml:space="preserve"><value>Hours plugged in</value></data>
+  <data name="Head_Measured.Text" xml:space="preserve"><value>Measured kWh</value></data>
+  <data name="Head_Estimated.Text" xml:space="preserve"><value>Estimated kWh</value></data>
+  <data name="Head_Loss.Text" xml:space="preserve"><value>Charger loss kWh</value></data>
+  <data name="Head_Total.Text" xml:space="preserve"><value>Total kWh</value></data>
+  <data name="Head_Cost.Text" xml:space="preserve"><value>Cost</value></data>
+  <data name="Reports_EmptyTitle.Text" xml:space="preserve"><value>Nothing recorded in this period</value></data>
+  <data name="Reports_EmptyBody.Text" xml:space="preserve"><value>Usage is recorded while the device is plugged in. Choose other dates, or come back later.</value></data>
+  <data name="Device_NoService.Title" xml:space="preserve"><value>The measuring service isn't running</value></data>
+  <data name="Device_NoService.Message" xml:space="preserve"><value>Values can be changed once it runs again.</value></data>
+  <data name="Calibration_Title.Text" xml:space="preserve"><value>Calibration</value></data>
+  <data name="Calibration_Body.Text" xml:space="preserve"><value>On battery, the battery sensor shows what the whole laptop uses. Calibration compares it with the processor, memory and graphics sensors, first at five brightness levels and then for nine minutes with the processor and graphics card as busy as in a demanding game. After that, the screen, motherboard and fans no longer need to be guessed. It takes about 17 minutes.</value></data>
+  <data name="Calibration_Start.Content" xml:space="preserve"><value>Start calibration</value></data>
+  <data name="Calibration_Cancel.Content" xml:space="preserve"><value>Stop calibration</value></data>
+  <data name="Device_Parts.Text" xml:space="preserve"><value>Parts without a sensor</value></data>
+  <data name="Device_PartsBody.Text" xml:space="preserve"><value>These are estimates in watts. Change any you know better. If a PC's monitor has its own plug and you want to include it, enter its watts under the screen fields.</value></data>
+  <data name="Field_Board.Header" xml:space="preserve"><value>Motherboard, fans and drives (W)</value></data>
+  <data name="Field_Memory.Header" xml:space="preserve"><value>Memory, used only without a sensor (W)</value></data>
+  <data name="Field_ScreenMin.Header" xml:space="preserve"><value>Screen at lowest brightness (W)</value></data>
+  <data name="Field_ScreenMax.Header" xml:space="preserve"><value>Screen at full brightness (W)</value></data>
+  <data name="Field_Other.Header" xml:space="preserve"><value>Other devices (W)</value></data>
+  <data name="Field_Efficiency.Header" xml:space="preserve"><value>Charger or power supply efficiency (%)</value></data>
+  <data name="Field_AutoMargin.Header" xml:space="preserve"><value>Error margin</value></data>
+  <data name="Field_AutoMargin.OnContent" xml:space="preserve"><value>Calculated automatically</value></data>
+  <data name="Field_AutoMargin.OffContent" xml:space="preserve"><value>Set by me</value></data>
+  <data name="Field_Margin.Header" xml:space="preserve"><value>My error margin (%)</value></data>
+  <data name="Device_Save.Content" xml:space="preserve"><value>Save</value></data>
+  <data name="Device_Lookup.Content" xml:space="preserve"><value>Look up screen online</value></data>
+  <data name="Device_Reset.Content" xml:space="preserve"><value>Reset to estimates</value></data>
+  <data name="Settings_Title.Text" xml:space="preserve"><value>Price and settings</value></data>
+  <data name="Settings_Price.Text" xml:space="preserve"><value>Electricity price</value></data>
+  <data name="Settings_PriceBody.Text" xml:space="preserve"><value>Enter the price of one kWh from your electricity bill, and any currency name. A new price applies from now on, and past costs don't change.</value></data>
+  <data name="Field_Price.Header" xml:space="preserve"><value>Price per kWh</value></data>
+  <data name="Field_Currency.Header" xml:space="preserve"><value>Currency</value></data>
+  <data name="Field_Currency.PlaceholderText" xml:space="preserve"><value>EGP, $, €</value></data>
+  <data name="Price_Save.Content" xml:space="preserve"><value>Save price</value></data>
+  <data name="Settings_App.Text" xml:space="preserve"><value>App</value></data>
+  <data name="Field_Language.Header" xml:space="preserve"><value>Language</value></data>
+  <data name="Language_System.Content" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="Restart_Needed.Title" xml:space="preserve"><value>Restart the app to change the language</value></data>
+  <data name="Restart_Needed.Message" xml:space="preserve"><value>Counting continues meanwhile.</value></data>
+  <data name="Restart_Now.Content" xml:space="preserve"><value>Restart now</value></data>
+  <data name="Field_Theme.Header" xml:space="preserve"><value>Theme</value></data>
+  <data name="Theme_System.Content" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="Theme_Light.Content" xml:space="preserve"><value>Light</value></data>
+  <data name="Theme_Dark.Content" xml:space="preserve"><value>Dark</value></data>
+  <data name="Field_Startup.Header" xml:space="preserve"><value>Show the widget when I sign in</value></data>
+  <data name="Field_Widget.Header" xml:space="preserve"><value>Desktop widget</value></data>
+  <data name="Field_OnTop.Header" xml:space="preserve"><value>Keep the widget above other windows</value></data>
+  <data name="Field_Startup.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="Field_Startup.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="Field_Widget.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="Field_Widget.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="Field_OnTop.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="Field_OnTop.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="Open_Logs.Content" xml:space="preserve"><value>Open the log folder</value></data>
+  <data name="About_Title.Text" xml:space="preserve"><value>About</value></data>
+  <data name="About_Developer" xml:space="preserve"><value>Developer and owner: {0}</value></data>
+  <data name="About_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="About_Source.Content" xml:space="preserve"><value>Source code on GitHub</value></data>
+  <data name="Update_Available.Title" xml:space="preserve"><value>Update available</value></data>
+  <data name="Update_Open.Content" xml:space="preserve"><value>View release</value></data>
+  <data name="Update_Text" xml:space="preserve"><value>Version {0} is ready to download.</value></data>
+  <data name="Unit_Kwh" xml:space="preserve"><value>kWh</value></data>
+  <data name="Unit_Watt" xml:space="preserve"><value>W</value></data>
+  <data name="Value_None" xml:space="preserve"><value>–</value></data>
+  <data name="Action_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Status_OnBattery" xml:space="preserve"><value>On battery, not counting</value></data>
+  <data name="Status_Charging" xml:space="preserve"><value>Charging</value></data>
+  <data name="Status_PluggedIn" xml:space="preserve"><value>Plugged in</value></data>
+  <data name="Status_Starting" xml:space="preserve"><value>Starting…</value></data>
+  <data name="Status_NoService" xml:space="preserve"><value>The measuring service isn't running</value></data>
+  <data name="Part_Cpu" xml:space="preserve"><value>Processor and built-in graphics</value></data>
+  <data name="Part_Battery" xml:space="preserve"><value>Battery charging</value></data>
+  <data name="Part_Memory" xml:space="preserve"><value>Memory</value></data>
+  <data name="Part_Display" xml:space="preserve"><value>Screen</value></data>
+  <data name="Part_Board" xml:space="preserve"><value>Motherboard, fans and drives</value></data>
+  <data name="Part_Other" xml:space="preserve"><value>Other devices</value></data>
+  <data name="Part_Loss" xml:space="preserve"><value>Charger or power supply loss</value></data>
+  <data name="Source_Sensor" xml:space="preserve"><value>Sensor</value></data>
+  <data name="Source_Estimate" xml:space="preserve"><value>Estimate</value></data>
+  <data name="Source_Helping" xml:space="preserve"><value>Sensor: the battery is helping the charger</value></data>
+  <data name="Source_Remainder" xml:space="preserve"><value>Battery sensor minus the other parts</value></data>
+  <data name="Source_Manual" xml:space="preserve"><value>Set by you</value></data>
+  <data name="Source_Missing" xml:space="preserve"><value>No reading</value></data>
+  <data name="Source_Asleep" xml:space="preserve"><value>Switched off by Windows</value></data>
+  <data name="ValueSource_Category" xml:space="preserve"><value>Typical value for this kind of device</value></data>
+  <data name="ValueSource_EnergyStar" xml:space="preserve"><value>From the ENERGY STAR database</value></data>
+  <data name="ValueSource_Calibrated" xml:space="preserve"><value>Measured on this device</value></data>
+  <data name="ValueSource_Manual" xml:space="preserve"><value>Set by you</value></data>
+  <data name="Price_NotSet" xml:space="preserve"><value>No price set</value></data>
+  <data name="Price_Bad" xml:space="preserve"><value>Enter the price as a number, zero or higher.</value></data>
+  <data name="Price_BadCurrency" xml:space="preserve"><value>Enter a currency of up to 12 characters.</value></data>
+  <data name="Price_Saved" xml:space="preserve"><value>Price saved.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Electricity use report</value></data>
+  <data name="Report_Sheet" xml:space="preserve"><value>Usage</value></data>
+  <data name="Report_Period" xml:space="preserve"><value>{0} to {1}</value></data>
+  <data name="Report_Method" xml:space="preserve"><value>Measured values come from the processor, graphics, memory and battery sensors. Estimated values cover parts without a sensor. Loss is the power the charger or power supply turns into heat.</value></data>
+  <data name="Report_Cost" xml:space="preserve"><value>Total cost</value></data>
+  <data name="Report_Energy" xml:space="preserve"><value>Energy</value></data>
+  <data name="Report_Average" xml:space="preserve"><value>Average power</value></data>
+  <data name="Report_Margin" xml:space="preserve"><value>Error margin</value></data>
+  <data name="Chart_ByHour" xml:space="preserve"><value>Energy per hour (kWh)</value></data>
+  <data name="Chart_ByDay" xml:space="preserve"><value>Energy per day (kWh)</value></data>
+  <data name="Chart_ByMonth" xml:space="preserve"><value>Energy per month (kWh)</value></data>
+  <data name="Col_Time" xml:space="preserve"><value>Date and time</value></data>
+  <data name="Col_Hours" xml:space="preserve"><value>Hours plugged in</value></data>
+  <data name="Col_Measured" xml:space="preserve"><value>Measured kWh</value></data>
+  <data name="Col_Estimated" xml:space="preserve"><value>Estimated kWh</value></data>
+  <data name="Col_Loss" xml:space="preserve"><value>Loss kWh</value></data>
+  <data name="Col_Total" xml:space="preserve"><value>Total kWh</value></data>
+  <data name="Col_Margin" xml:space="preserve"><value>Error margin</value></data>
+  <data name="Col_Cost" xml:space="preserve"><value>Cost</value></data>
+  <data name="Row_Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Report_Saved" xml:space="preserve"><value>Report saved.</value></data>
+  <data name="Report_SaveFailed" xml:space="preserve"><value>The report couldn't be saved. If the file is open in another program, close it and try again.</value></data>
+  <data name="Report_BadRange" xml:space="preserve"><value>The end date is before the start date.</value></data>
+  <data name="Report_TooLong" xml:space="preserve"><value>Choose a shorter period. By hour, the longest is one year.</value></data>
+  <data name="Device_Saved" xml:space="preserve"><value>Saved.</value></data>
+  <data name="Device_BadValues" xml:space="preserve"><value>Enter a number in every field. Efficiency must be between 50 and 100.</value></data>
+  <data name="Lookup_Exact" xml:space="preserve"><value>Found your model in the ENERGY STAR database: {0}.</value></data>
+  <data name="Lookup_Similar" xml:space="preserve"><value>Your exact model isn't listed, so the middle value of similar screens is used. Screens compared: {0}.</value></data>
+  <data name="Lookup_Nothing" xml:space="preserve"><value>Nothing similar was found. The typical value stays.</value></data>
+  <data name="Lookup_Offline" xml:space="preserve"><value>The online database couldn't be reached. Check the internet connection and try again.</value></data>
+  <data name="Reset_Title" xml:space="preserve"><value>Reset to estimates?</value></data>
+  <data name="Reset_Body" xml:space="preserve"><value>This replaces your own and calibrated values. Recorded usage is kept.</value></data>
+  <data name="Reset_Action" xml:space="preserve"><value>Reset</value></data>
+  <data name="CalibrationStart_Title" xml:space="preserve"><value>Before you start</value></data>
+  <data name="CalibrationStart_Body" xml:space="preserve"><value>1. Close heavy programs such as games and video.
+2. Unplug USB devices you do not always use.
+3. Charge the battery above 60%.
+4. Choose Start and approve the Windows administrator prompt. Then unplug the charger and leave the laptop alone for about 17 minutes.
+
+You do not need to change your power plan, even if it limits the processor. WattCost works on a temporary copy of it at full performance. For the last nine minutes the processor and graphics card work as hard as the laptop allows, so expect heat and possibly loud fans. Keep the air vents free and leave WattCost open or beside the clock. If your laptop has a silent or battery-saving fan mode, turn it off first.
+
+Why unplugged: only then does the battery sensor show the whole laptop.
+
+It also keeps the screen on and changes the brightness by itself. Afterwards your own power plan and brightness return. WattCost closes none of your programs.</value></data>
+  <data name="CalibrationStart_Action" xml:space="preserve"><value>Start</value></data>
+  <data name="Calibration_WaitingForUnplug" xml:space="preserve"><value>Unplug the charger now to begin.</value></data>
+  <data name="Calibration_Settling" xml:space="preserve"><value>Measuring…</value></data>
+  <data name="Calibration_Measuring" xml:space="preserve"><value>Measuring…</value></data>
+  <data name="Calibration_Level" xml:space="preserve"><value>Measuring at {0}% brightness. Please leave the laptop alone. Minutes left: {1}.</value></data>
+  <data name="Calibration_Done" xml:space="preserve"><value>Calibration finished. You can plug the charger in. The averages are below.</value></data>
+  <data name="Calibration_Cancelled" xml:space="preserve"><value>Calibration stopped. Nothing was changed.</value></data>
+  <data name="CalibrationFailed_NoBatteryRate" xml:space="preserve"><value>The battery doesn't report its power often enough to calibrate. Enter the values yourself or use the online ones.</value></data>
+  <data name="CalibrationFailed_NoCpuSensor" xml:space="preserve"><value>The processor sensor gave no reading, so calibration isn't possible.</value></data>
+  <data name="CalibrationFailed_PluggedIn" xml:space="preserve"><value>The charger was plugged in before the end. Nothing was changed.</value></data>
+  <data name="CalibrationFailed_BatteryLow" xml:space="preserve"><value>The battery is too low. Charge it above 60% and try again.</value></data>
+  <data name="CalibrationFailed_TooNoisy" xml:space="preserve"><value>Power changed too much while measuring. Close more programs, wait a minute and try again.</value></data>
+  <data name="CalibrationFailed_TimedOut" xml:space="preserve"><value>The charger wasn't unplugged within three minutes.</value></data>
+  <data name="Issue_BatteryNotFound_Title" xml:space="preserve"><value>Battery sensor not found</value></data>
+  <data name="Issue_BatteryNotFound_Body" xml:space="preserve"><value>Windows doesn't see a battery, so charging power isn't counted. Shut down and check that the battery is connected. If your BIOS setup has a battery option, make sure it is enabled, and load the default settings if you are unsure.</value></data>
+  <data name="Issue_BatteryDisabled_Title" xml:space="preserve"><value>Battery sensor is disabled</value></data>
+  <data name="Issue_BatteryDisabled_Body" xml:space="preserve"><value>It is disabled in Windows, not in the BIOS. Open Device Manager, then Batteries, right-click "Microsoft ACPI-Compliant Control Method Battery" and choose Enable device.</value></data>
+  <data name="Issue_BatteryDriverError_Title" xml:space="preserve"><value>Battery sensor has a driver problem</value></data>
+  <data name="Issue_BatteryDriverError_Body" xml:space="preserve"><value>Open Device Manager, then Batteries, uninstall "Microsoft ACPI-Compliant Control Method Battery" and restart. Windows installs it again.</value></data>
+  <data name="Issue_BatteryNoRate_Title" xml:space="preserve"><value>The battery doesn't report its power</value></data>
+  <data name="Issue_BatteryNoRate_Body" xml:space="preserve"><value>This laptop's battery gives its level but not its watts, so charging power isn't counted. A BIOS update from the manufacturer sometimes fixes this.</value></data>
+  <data name="Issue_CpuDriverMissing_Title" xml:space="preserve"><value>Processor sensor needs a driver</value></data>
+  <data name="Issue_CpuDriverMissing_Body" xml:space="preserve"><value>The PawnIO driver isn't installed, so processor power isn't counted. Run the WattCost installer again to add it.</value></data>
+  <data name="Issue_CpuNoReading_Title" xml:space="preserve"><value>Processor sensor gives no reading</value></data>
+  <data name="Issue_CpuNoReading_Body" xml:space="preserve"><value>Processor power isn't counted at the moment. Restart the computer. If this stays, your processor may not be supported yet, so please report it.</value></data>
+  <data name="Nav_Alerts.Content" xml:space="preserve"><value>Alerts</value></data>
+  <data name="Averages_Since" xml:space="preserve"><value>Averages since {0}</value></data>
+  <data name="Averages_Reset.Content" xml:space="preserve"><value>Reset averages</value></data>
+  <data name="Head_Part.Text" xml:space="preserve"><value>Part</value></data>
+  <data name="Head_Now.Text" xml:space="preserve"><value>Now</value></data>
+  <data name="Head_Average.Text" xml:space="preserve"><value>Average</value></data>
+  <data name="Alerts_Title.Text" xml:space="preserve"><value>Alerts</value></data>
+  <data name="Limit_Title.Text" xml:space="preserve"><value>Daily cost limit</value></data>
+  <data name="Limit_Body.Text" xml:space="preserve"><value>You get a notification when today's electricity cost reaches this amount. It works while WattCost is open or beside the clock.</value></data>
+  <data name="Limit_NoPrice.Title" xml:space="preserve"><value>Set your electricity price</value></data>
+  <data name="Limit_NoPrice.Message" xml:space="preserve"><value>The daily limit works once you enter the price of one kWh.</value></data>
+  <data name="Field_LimitOn.Header" xml:space="preserve"><value>Alert me about the daily cost</value></data>
+  <data name="Field_LimitOn.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="Field_LimitOn.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="Field_Limit.Header" xml:space="preserve"><value>Alert me at</value></data>
+  <data name="Limit_Save.Content" xml:space="preserve"><value>Save limit</value></data>
+  <data name="Limit_Saved" xml:space="preserve"><value>Limit saved.</value></data>
+  <data name="Limit_Bad" xml:space="preserve"><value>Enter an amount above zero.</value></data>
+  <data name="PowerLimit_Title.Text" xml:space="preserve"><value>Power limit</value></data>
+  <data name="PowerLimit_Body.Text" xml:space="preserve"><value>You get a notification when the device uses this much power for about 10 seconds, plugged in or on battery. Short peaks don't count. The next one comes only after the power has been below the limit for a minute.</value></data>
+  <data name="Field_PowerLimitOn.Header" xml:space="preserve"><value>Alert me about high power</value></data>
+  <data name="Field_PowerLimitOn.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="Field_PowerLimitOn.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="Field_PowerLimit.Header" xml:space="preserve"><value>Alert me at (watts)</value></data>
+  <data name="PowerLimit_Now" xml:space="preserve"><value>Now: {0}</value></data>
+  <data name="PowerLimit_Save.Content" xml:space="preserve"><value>Save power limit</value></data>
+  <data name="PowerLimit_Bad" xml:space="preserve"><value>Enter a number of watts from 1 to 10,000.</value></data>
+  <data name="Alert_Power_Title" xml:space="preserve"><value>Power limit reached</value></data>
+  <data name="Alert_Power_Body" xml:space="preserve"><value>The device is using {0}. Your limit is {1}.</value></data>
+  <data name="Alerts_History.Text" xml:space="preserve"><value>Recent alerts</value></data>
+  <data name="Alerts_Empty.Text" xml:space="preserve"><value>No alerts yet. Daily cost, high power and sensor problems appear here.</value></data>
+  <data name="Alerts_Clear.Content" xml:space="preserve"><value>Clear list</value></data>
+  <data name="Alert_Limit_Title" xml:space="preserve"><value>Daily cost limit reached</value></data>
+  <data name="Alert_Limit_Body" xml:space="preserve"><value>Today's electricity cost is {0}. Your limit is {1}.</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Open WattCost</value></data>
+  <data name="Tray_Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Tray_Alerts" xml:space="preserve"><value>Alerts</value></data>
+  <data name="Tray_Settings" xml:space="preserve"><value>Price and settings</value></data>
+  <data name="Tray_Widget" xml:space="preserve"><value>Show the widget</value></data>
+  <data name="Tray_Startup" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Close the app, keep measuring</value></data>
+  <data name="Tray_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Calibration_Declined" xml:space="preserve"><value>Calibration didn't start because Windows wasn't given administrator approval.</value></data>
+  <data name="CalibrationFailed_ScreenOff" xml:space="preserve"><value>The screen was off for too long. Keep the lid open and try again.</value></data>
+  <data name="Calibration_NotStarted" xml:space="preserve"><value>Calibration couldn't start. Restart the computer and try again.</value></data>
+  <data name="Live_NowWall" xml:space="preserve"><value>Power from the wall now</value></data>
+  <data name="Live_NowBattery" xml:space="preserve"><value>Power from the battery now</value></data>
+  <data name="Live_TotalWall" xml:space="preserve"><value>Total from the wall</value></data>
+  <data name="Live_TotalBattery" xml:space="preserve"><value>Total from the battery (its own sensor)</value></data>
+  <data name="Calibration_Load" xml:space="preserve"><value>Measuring with the processor busy, at full performance. Minutes left: {0}.</value></data>
+  <data name="Calibration_Rest" xml:space="preserve"><value>Measuring. Please leave the laptop alone. Minutes left: {0}.</value></data>
+  <data name="Field_Load.Header" xml:space="preserve"><value>Converters and fans, share of sensor power (%)</value></data>
+  <data name="LookupReplace_Title" xml:space="preserve"><value>Replace your screen values?</value></data>
+  <data name="LookupReplace_Body" xml:space="preserve"><value>Your current screen values were measured on this device or typed by you. The online ones come from similar screens and are usually less accurate.</value></data>
+  <data name="LookupReplace_Action" xml:space="preserve"><value>Replace</value></data>
+  <data name="Tray_ExitAll" xml:space="preserve"><value>Exit and stop measuring</value></data>
+  <data name="StopFailed_Title" xml:space="preserve"><value>WattCost is still measuring</value></data>
+  <data name="StopFailed_Body" xml:space="preserve"><value>Windows didn't let WattCost stop its measuring service. Install WattCost again, then try once more.</value></data>
+  <data name="Calibration_FullLoad" xml:space="preserve"><value>Measuring with the processor and graphics card at full load, as in a demanding game. Expect heat and possibly loud fans. Minutes left: {0}.</value></data>
+  <data name="CalibrationResult_Title.Text" xml:space="preserve"><value>Averages from the last calibration</value></data>
+  <data name="Calibration_Summary" xml:space="preserve"><value>Measured on {0}. The whole laptop is what the battery sensor shows. The processor and graphics card are already part of it and are not added again. On average, WattCost's calculation differs from the battery's own sensor by {1}.</value></data>
+  <data name="Head_Step.Text" xml:space="preserve"><value>Step</value></data>
+  <data name="Head_Sensors.Text" xml:space="preserve"><value>Sensors</value></data>
+  <data name="Head_Others.Text" xml:space="preserve"><value>Without a sensor</value></data>
+  <data name="Head_Battery.Text" xml:space="preserve"><value>Whole laptop</value></data>
+  <data name="Head_Difference.Text" xml:space="preserve"><value>Difference</value></data>
+  <data name="CalibrationStep_Screen" xml:space="preserve"><value>Screen at {0}%</value></data>
+  <data name="CalibrationStep_Rest" xml:space="preserve"><value>At rest</value></data>
+  <data name="CalibrationStep_Processor" xml:space="preserve"><value>Processor busy</value></data>
+  <data name="CalibrationStep_ProcessorAndGraphics" xml:space="preserve"><value>Processor and graphics card busy</value></data>
+</root>

@@ -1,0 +1,37 @@
+root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{xaml,csproj,props,resw,json,yml}]
+indent_size = 2
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_sort_system_directives_first = true
+# Possible blocking call. A suggestion because it also flags correct code such as
+# CancellationTokenSource.Cancel()
+dotnet_diagnostic.CA1849.severity = suggestion
+# Result<T>.Ok(...) factories are intended
+dotnet_diagnostic.CA1000.severity = none
+# Forward the CancellationToken
+dotnet_diagnostic.CA2016.severity = warning
+# Dispose objects before losing scope
+dotnet_diagnostic.CA2000.severity = suggestion
+# SQL injection review
+dotnet_diagnostic.CA2100.severity = warning
+# Logging delegates are an optimization most desktop apps don't need
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA1873.severity = none
+
+[tests/**.cs]
+# Underscores are fine in test names
+dotnet_diagnostic.CA1707.severity = none
+
+# x:Bind calls page functions on the instance, so they cannot be static.
+[src/WattCost.App/Views/**.cs]
+dotnet_diagnostic.CA1822.severity = none

@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Nav_Live.Content" xml:space="preserve"><value>الآن</value></data>
+  <data name="Nav_Reports.Content" xml:space="preserve"><value>التقارير</value></data>
+  <data name="Nav_Device.Content" xml:space="preserve"><value>جهازي</value></data>
+  <data name="Nav_Settings.Content" xml:space="preserve"><value>السعر والإعدادات</value></data>
+  <data name="Widget_Today.Text" xml:space="preserve"><value>تكلفة اليوم</value></data>
+  <data name="Widget_Price.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>تحديد سعر الكهرباء</value></data>
+  <data name="Widget_Price.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تحديد سعر الكهرباء</value></data>
+  <data name="Widget_Open.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>فتح WattCost</value></data>
+  <data name="Widget_Open.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح WattCost</value></data>
+  <data name="Widget_Close.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إغلاق الأداة</value></data>
+  <data name="Widget_Close.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إغلاق الأداة</value></data>
+  <data name="NoService_Title.Text" xml:space="preserve"><value>خدمة القياس لا تعمل</value></data>
+  <data name="NoService_Body.Text" xml:space="preserve"><value>يقيس WattCost الطاقة من خلال خدمة ويندوز باسم "WattCost". أعد تشغيل الكمبيوتر، أو أعد تثبيت WattCost إذا استمرت هذه الرسالة.</value></data>
+  <data name="PriceMissing.Title" xml:space="preserve"><value>حدد سعر الكهرباء</value></data>
+  <data name="PriceMissing.Message" xml:space="preserve"><value>يتم حساب الطاقة بالفعل. ستظهر التكلفة بعد إدخال سعر الكيلوواط ساعة.</value></data>
+  <data name="PriceMissing_Set.Content" xml:space="preserve"><value>تحديد السعر</value></data>
+  <data name="Live_Today.Text" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Live_Month.Text" xml:space="preserve"><value>هذا الشهر</value></data>
+  <data name="Live_Parts.Text" xml:space="preserve"><value>توزيع استهلاك الطاقة</value></data>
+  <data name="Reports_Title.Text" xml:space="preserve"><value>التقارير</value></data>
+  <data name="Export_Excel.Content" xml:space="preserve"><value>حفظ بصيغة Excel</value></data>
+  <data name="Export_Pdf.Content" xml:space="preserve"><value>حفظ بصيغة PDF</value></data>
+  <data name="Range_Today.Content" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Range_Week.Content" xml:space="preserve"><value>آخر 7 أيام</value></data>
+  <data name="Range_Month.Content" xml:space="preserve"><value>هذا الشهر</value></data>
+  <data name="Range_Year.Content" xml:space="preserve"><value>هذا العام</value></data>
+  <data name="Report_From.Header" xml:space="preserve"><value>من</value></data>
+  <data name="Report_To.Header" xml:space="preserve"><value>إلى</value></data>
+  <data name="Report_Grouping.Header" xml:space="preserve"><value>العرض حسب</value></data>
+  <data name="Group_Hour.Content" xml:space="preserve"><value>الساعة</value></data>
+  <data name="Group_Day.Content" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Group_Month.Content" xml:space="preserve"><value>الشهر</value></data>
+  <data name="Figure_Cost.Text" xml:space="preserve"><value>إجمالي التكلفة</value></data>
+  <data name="Figure_Energy.Text" xml:space="preserve"><value>الطاقة</value></data>
+  <data name="Figure_Average.Text" xml:space="preserve"><value>متوسط القدرة</value></data>
+  <data name="Figure_Margin.Text" xml:space="preserve"><value>هامش الخطأ</value></data>
+  <data name="Chart_Usage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>رسم بياني للطاقة. الجدول التالي يحتوي على القيم نفسها.</value></data>
+  <data name="Head_Time.Text" xml:space="preserve"><value>التاريخ والوقت</value></data>
+  <data name="Head_Hours.Text" xml:space="preserve"><value>ساعات التوصيل</value></data>
+  <data name="Head_Measured.Text" xml:space="preserve"><value>ك.و.س مقاسة</value></data>
+  <data name="Head_Estimated.Text" xml:space="preserve"><value>ك.و.س تقديرية</value></data>
+  <data name="Head_Loss.Text" xml:space="preserve"><value>ك.و.س فقد الشاحن</value></data>
+  <data name="Head_Total.Text" xml:space="preserve"><value>إجمالي ك.و.س</value></data>
+  <data name="Head_Cost.Text" xml:space="preserve"><value>التكلفة</value></data>
+  <data name="Reports_EmptyTitle.Text" xml:space="preserve"><value>لا توجد بيانات في هذه الفترة</value></data>
+  <data name="Reports_EmptyBody.Text" xml:space="preserve"><value>يُسجَّل الاستهلاك أثناء توصيل الجهاز بالكهرباء. اختر تواريخ أخرى أو عد لاحقًا.</value></data>
+  <data name="Device_NoService.Title" xml:space="preserve"><value>خدمة القياس لا تعمل</value></data>
+  <data name="Device_NoService.Message" xml:space="preserve"><value>يمكن تغيير القيم بعد تشغيلها من جديد.</value></data>
+  <data name="Calibration_Title.Text" xml:space="preserve"><value>المعايرة</value></data>
+  <data name="Calibration_Body.Text" xml:space="preserve"><value>عند العمل على البطارية، يُظهر حساس البطارية استهلاك اللابتوب بالكامل. تقارن المعايرة ذلك بحساسات المعالج والذاكرة وكارت الشاشة، أولًا عند خمسة مستويات سطوع، ثم لمدة تسع دقائق أثناء انشغال المعالج وكارت الشاشة كما في الألعاب الثقيلة. بعدها لا حاجة لتخمين استهلاك الشاشة واللوحة الأم والمراوح. تستغرق المعايرة حوالي 17 دقيقة.</value></data>
+  <data name="Calibration_Start.Content" xml:space="preserve"><value>بدء المعايرة</value></data>
+  <data name="Calibration_Cancel.Content" xml:space="preserve"><value>إيقاف المعايرة</value></data>
+  <data name="Device_Parts.Text" xml:space="preserve"><value>الأجزاء التي ليس لها حساس</value></data>
+  <data name="Device_PartsBody.Text" xml:space="preserve"><value>هذه قيم تقديرية بالواط، ويمكنك تعديل ما تعرفه بدقة أكبر. إذا كانت شاشة الكمبيوتر موصلة بمقبس منفصل وتريد احتسابها، فأدخل استهلاكها في خانات الشاشة.</value></data>
+  <data name="Field_Board.Header" xml:space="preserve"><value>اللوحة الأم والمراوح والأقراص (واط)</value></data>
+  <data name="Field_Memory.Header" xml:space="preserve"><value>الذاكرة، تُستخدم فقط عند عدم وجود حساس (واط)</value></data>
+  <data name="Field_ScreenMin.Header" xml:space="preserve"><value>الشاشة عند أقل سطوع (واط)</value></data>
+  <data name="Field_ScreenMax.Header" xml:space="preserve"><value>الشاشة عند أعلى سطوع (واط)</value></data>
+  <data name="Field_Other.Header" xml:space="preserve"><value>أجهزة أخرى (واط)</value></data>
+  <data name="Field_Efficiency.Header" xml:space="preserve"><value>كفاءة الشاحن أو مزود الطاقة (%)</value></data>
+  <data name="Field_AutoMargin.Header" xml:space="preserve"><value>هامش الخطأ</value></data>
+  <data name="Field_AutoMargin.OnContent" xml:space="preserve"><value>يُحسب تلقائيًا</value></data>
+  <data name="Field_AutoMargin.OffContent" xml:space="preserve"><value>أحدده بنفسي</value></data>
+  <data name="Field_Margin.Header" xml:space="preserve"><value>هامش الخطأ الخاص بي (%)</value></data>
+  <data name="Device_Save.Content" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Device_Lookup.Content" xml:space="preserve"><value>البحث عن الشاشة عبر الإنترنت</value></data>
+  <data name="Device_Reset.Content" xml:space="preserve"><value>استعادة القيم التقديرية</value></data>
+  <data name="Settings_Title.Text" xml:space="preserve"><value>السعر والإعدادات</value></data>
+  <data name="Settings_Price.Text" xml:space="preserve"><value>سعر الكهرباء</value></data>
+  <data name="Settings_PriceBody.Text" xml:space="preserve"><value>أدخل سعر الكيلوواط ساعة من فاتورة الكهرباء، واسم أي عملة. يُطبق السعر الجديد من الآن، ولا تتغير التكاليف السابقة.</value></data>
+  <data name="Field_Price.Header" xml:space="preserve"><value>سعر الكيلوواط ساعة</value></data>
+  <data name="Field_Currency.Header" xml:space="preserve"><value>العملة</value></data>
+  <data name="Field_Currency.PlaceholderText" xml:space="preserve"><value>جنيه، $، €</value></data>
+  <data name="Price_Save.Content" xml:space="preserve"><value>حفظ السعر</value></data>
+  <data name="Settings_App.Text" xml:space="preserve"><value>التطبيق</value></data>
+  <data name="Field_Language.Header" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Language_System.Content" xml:space="preserve"><value>مثل ويندوز</value></data>
+  <data name="Restart_Needed.Title" xml:space="preserve"><value>أعد تشغيل التطبيق لتغيير اللغة</value></data>
+  <data name="Restart_Needed.Message" xml:space="preserve"><value>يستمر الحساب أثناء ذلك.</value></data>
+  <data name="Restart_Now.Content" xml:space="preserve"><value>إعادة التشغيل الآن</value></data>
+  <data name="Field_Theme.Header" xml:space="preserve"><value>المظهر</value></data>
+  <data name="Theme_System.Content" xml:space="preserve"><value>مثل ويندوز</value></data>
+  <data name="Theme_Light.Content" xml:space="preserve"><value>فاتح</value></data>
+  <data name="Theme_Dark.Content" xml:space="preserve"><value>داكن</value></data>
+  <data name="Field_Startup.Header" xml:space="preserve"><value>إظهار الأداة عند تسجيل الدخول</value></data>
+  <data name="Field_Widget.Header" xml:space="preserve"><value>أداة سطح المكتب</value></data>
+  <data name="Field_OnTop.Header" xml:space="preserve"><value>إبقاء الأداة فوق النوافذ الأخرى</value></data>
+  <data name="Field_Startup.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="Field_Startup.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Field_Widget.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="Field_Widget.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Field_OnTop.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="Field_OnTop.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Open_Logs.Content" xml:space="preserve"><value>فتح مجلد السجلات</value></data>
+  <data name="About_Title.Text" xml:space="preserve"><value>حول WattCost</value></data>
+  <data name="About_Developer" xml:space="preserve"><value>المطوّر والمالك: {0}</value></data>
+  <data name="About_Version" xml:space="preserve"><value>الإصدار {0}</value></data>
+  <data name="About_Source.Content" xml:space="preserve"><value>الشيفرة المصدرية على GitHub</value></data>
+  <data name="Update_Available.Title" xml:space="preserve"><value>يتوفر تحديث</value></data>
+  <data name="Update_Open.Content" xml:space="preserve"><value>عرض الإصدار</value></data>
+  <data name="Update_Text" xml:space="preserve"><value>الإصدار {0} جاهز للتنزيل.</value></data>
+  <data name="Unit_Kwh" xml:space="preserve"><value>ك.و.س</value></data>
+  <data name="Unit_Watt" xml:space="preserve"><value>واط</value></data>
+  <data name="Value_None" xml:space="preserve"><value>–</value></data>
+  <data name="Action_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Status_OnBattery" xml:space="preserve"><value>على البطارية، الحساب متوقف</value></data>
+  <data name="Status_Charging" xml:space="preserve"><value>جارٍ الشحن</value></data>
+  <data name="Status_PluggedIn" xml:space="preserve"><value>موصل بالكهرباء</value></data>
+  <data name="Status_Starting" xml:space="preserve"><value>جارٍ البدء…</value></data>
+  <data name="Status_NoService" xml:space="preserve"><value>خدمة القياس لا تعمل</value></data>
+  <data name="Part_Cpu" xml:space="preserve"><value>المعالج والرسوميات المدمجة</value></data>
+  <data name="Part_Battery" xml:space="preserve"><value>شحن البطارية</value></data>
+  <data name="Part_Memory" xml:space="preserve"><value>الذاكرة</value></data>
+  <data name="Part_Display" xml:space="preserve"><value>الشاشة</value></data>
+  <data name="Part_Board" xml:space="preserve"><value>اللوحة الأم والمراوح والأقراص</value></data>
+  <data name="Part_Other" xml:space="preserve"><value>أجهزة أخرى</value></data>
+  <data name="Part_Loss" xml:space="preserve"><value>فقد الشاحن أو مزود الطاقة</value></data>
+  <data name="Source_Sensor" xml:space="preserve"><value>حساس</value></data>
+  <data name="Source_Estimate" xml:space="preserve"><value>قيمة تقديرية</value></data>
+  <data name="Source_Helping" xml:space="preserve"><value>حساس: البطارية تساعد الشاحن</value></data>
+  <data name="Source_Remainder" xml:space="preserve"><value>قراءة البطارية ناقص بقية الأجزاء</value></data>
+  <data name="Source_Manual" xml:space="preserve"><value>قيمة أدخلتها أنت</value></data>
+  <data name="Source_Missing" xml:space="preserve"><value>لا توجد قراءة</value></data>
+  <data name="Source_Asleep" xml:space="preserve"><value>أوقفه ويندوز</value></data>
+  <data name="ValueSource_Category" xml:space="preserve"><value>قيمة معتادة لهذا النوع من الأجهزة</value></data>
+  <data name="ValueSource_EnergyStar" xml:space="preserve"><value>من قاعدة بيانات ENERGY STAR</value></data>
+  <data name="ValueSource_Calibrated" xml:space="preserve"><value>مقاسة على هذا الجهاز</value></data>
+  <data name="ValueSource_Manual" xml:space="preserve"><value>قيمة أدخلتها أنت</value></data>
+  <data name="Price_NotSet" xml:space="preserve"><value>لم يُحدد السعر</value></data>
+  <data name="Price_Bad" xml:space="preserve"><value>أدخل السعر كرقم، صفر أو أكثر.</value></data>
+  <data name="Price_BadCurrency" xml:space="preserve"><value>أدخل عملة لا تزيد عن 12 حرفًا.</value></data>
+  <data name="Price_Saved" xml:space="preserve"><value>تم حفظ السعر.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>تقرير استهلاك الكهرباء</value></data>
+  <data name="Report_Sheet" xml:space="preserve"><value>الاستهلاك</value></data>
+  <data name="Report_Period" xml:space="preserve"><value>من {0} إلى {1}</value></data>
+  <data name="Report_Method" xml:space="preserve"><value>تأتي القيم المقاسة من حساسات المعالج وكارت الشاشة والذاكرة والبطارية. تغطي القيم التقديرية الأجزاء التي ليس لها حساس. الفقد هو الطاقة التي يحولها الشاحن أو مزود الطاقة إلى حرارة.</value></data>
+  <data name="Report_Cost" xml:space="preserve"><value>إجمالي التكلفة</value></data>
+  <data name="Report_Energy" xml:space="preserve"><value>الطاقة</value></data>
+  <data name="Report_Average" xml:space="preserve"><value>متوسط القدرة</value></data>
+  <data name="Report_Margin" xml:space="preserve"><value>هامش الخطأ</value></data>
+  <data name="Chart_ByHour" xml:space="preserve"><value>الطاقة لكل ساعة (ك.و.س)</value></data>
+  <data name="Chart_ByDay" xml:space="preserve"><value>الطاقة لكل يوم (ك.و.س)</value></data>
+  <data name="Chart_ByMonth" xml:space="preserve"><value>الطاقة لكل شهر (ك.و.س)</value></data>
+  <data name="Col_Time" xml:space="preserve"><value>التاريخ والوقت</value></data>
+  <data name="Col_Hours" xml:space="preserve"><value>ساعات التوصيل</value></data>
+  <data name="Col_Measured" xml:space="preserve"><value>ك.و.س مقاسة</value></data>
+  <data name="Col_Estimated" xml:space="preserve"><value>ك.و.س تقديرية</value></data>
+  <data name="Col_Loss" xml:space="preserve"><value>ك.و.س فقد</value></data>
+  <data name="Col_Total" xml:space="preserve"><value>إجمالي ك.و.س</value></data>
+  <data name="Col_Margin" xml:space="preserve"><value>هامش الخطأ</value></data>
+  <data name="Col_Cost" xml:space="preserve"><value>التكلفة</value></data>
+  <data name="Row_Total" xml:space="preserve"><value>الإجمالي</value></data>
+  <data name="Report_Saved" xml:space="preserve"><value>تم حفظ التقرير.</value></data>
+  <data name="Report_SaveFailed" xml:space="preserve"><value>تعذر حفظ التقرير. إذا كان الملف مفتوحًا في برنامج آخر، فأغلقه وحاول مرة أخرى.</value></data>
+  <data name="Report_BadRange" xml:space="preserve"><value>تاريخ النهاية قبل تاريخ البداية.</value></data>
+  <data name="Report_TooLong" xml:space="preserve"><value>اختر فترة أقصر. عند العرض بالساعة، أطول فترة هي سنة واحدة.</value></data>
+  <data name="Device_Saved" xml:space="preserve"><value>تم الحفظ.</value></data>
+  <data name="Device_BadValues" xml:space="preserve"><value>أدخل رقمًا في كل خانة. يجب أن تكون الكفاءة بين 50 و100.</value></data>
+  <data name="Lookup_Exact" xml:space="preserve"><value>تم العثور على طرازك في قاعدة بيانات ENERGY STAR: {0}.</value></data>
+  <data name="Lookup_Similar" xml:space="preserve"><value>طرازك غير مدرج، لذلك استُخدمت القيمة الوسطى لشاشات مشابهة. عدد الشاشات: {0}.</value></data>
+  <data name="Lookup_Nothing" xml:space="preserve"><value>لم يُعثر على جهاز مشابه. تبقى القيمة المعتادة.</value></data>
+  <data name="Lookup_Offline" xml:space="preserve"><value>تعذر الوصول إلى قاعدة البيانات. تحقق من اتصال الإنترنت وحاول مرة أخرى.</value></data>
+  <data name="Reset_Title" xml:space="preserve"><value>استعادة القيم التقديرية؟</value></data>
+  <data name="Reset_Body" xml:space="preserve"><value>سيستبدل هذا قيمك وقيم المعايرة. يبقى الاستهلاك المسجل كما هو.</value></data>
+  <data name="Reset_Action" xml:space="preserve"><value>استعادة</value></data>
+  <data name="CalibrationStart_Title" xml:space="preserve"><value>قبل أن تبدأ</value></data>
+  <data name="CalibrationStart_Body" xml:space="preserve"><value>1. أغلق البرامج الثقيلة مثل الألعاب والفيديو.
+2. افصل أجهزة USB التي لا تستخدمها دائمًا.
+3. اشحن البطارية إلى أكثر من 60%.
+4. اضغط على "بدء" ووافق على طلب إذن المسؤول من ويندوز. ثم افصل الشاحن واترك اللابتوب دون استخدام لمدة 17 دقيقة تقريبًا.
+
+لا حاجة لتغيير خطة الطاقة، حتى لو كانت تحد من سرعة المعالج، لأن WattCost يعمل على نسخة مؤقتة منها بأعلى أداء. وفي آخر تسع دقائق يعمل المعالج وكارت الشاشة بأقصى ما يسمح به اللابتوب، لذلك ستزداد الحرارة وقد يرتفع صوت المراوح. لا تسد فتحات التهوية، واترك WattCost مفتوحًا أو ظاهرًا بجانب الساعة. إذا كان في اللابتوب وضع صامت أو موفر للطاقة للمراوح، فأوقفه أولًا.
+
+لماذا بدون شاحن؟ لأن حساس البطارية لا يُظهر استهلاك اللابتوب بالكامل إلا عندها.
+
+ويُبقي WattCost الشاشة مضاءة ويغيّر السطوع بنفسه. بعد ذلك تعود خطة الطاقة والسطوع كما كانا. لن يغلق WattCost أيًا من برامجك.</value></data>
+  <data name="CalibrationStart_Action" xml:space="preserve"><value>بدء</value></data>
+  <data name="Calibration_WaitingForUnplug" xml:space="preserve"><value>افصل الشاحن الآن للبدء.</value></data>
+  <data name="Calibration_Settling" xml:space="preserve"><value>جارٍ القياس…</value></data>
+  <data name="Calibration_Measuring" xml:space="preserve"><value>جارٍ القياس…</value></data>
+  <data name="Calibration_Level" xml:space="preserve"><value>جارٍ القياس عند سطوع {0}%. من فضلك لا تستخدم اللابتوب. الدقائق المتبقية: {1}.</value></data>
+  <data name="Calibration_Done" xml:space="preserve"><value>انتهت المعايرة. يمكنك توصيل الشاحن. ستجد المتوسطات بالأسفل.</value></data>
+  <data name="Calibration_Cancelled" xml:space="preserve"><value>أُوقفت المعايرة. لم يتغير شيء.</value></data>
+  <data name="CalibrationFailed_NoBatteryRate" xml:space="preserve"><value>لا ترسل البطارية قراءات استهلاكها بالقدر الكافي للمعايرة. أدخل القيم بنفسك أو استخدم القيم المتاحة عبر الإنترنت.</value></data>
+  <data name="CalibrationFailed_NoCpuSensor" xml:space="preserve"><value>لم يعطِ حساس المعالج أي قراءة، لذلك لا يمكن إجراء المعايرة.</value></data>
+  <data name="CalibrationFailed_PluggedIn" xml:space="preserve"><value>تم توصيل الشاحن قبل الانتهاء. لم يتغير شيء.</value></data>
+  <data name="CalibrationFailed_BatteryLow" xml:space="preserve"><value>شحن البطارية منخفض. اشحنها إلى أكثر من 60% وحاول مرة أخرى.</value></data>
+  <data name="CalibrationFailed_TooNoisy" xml:space="preserve"><value>تغيّر الاستهلاك كثيرًا أثناء القياس. أغلق المزيد من البرامج وانتظر دقيقة ثم حاول مرة أخرى.</value></data>
+  <data name="CalibrationFailed_TimedOut" xml:space="preserve"><value>لم يُفصل الشاحن خلال ثلاث دقائق.</value></data>
+  <data name="Issue_BatteryNotFound_Title" xml:space="preserve"><value>لم يُعثر على حساس البطارية</value></data>
+  <data name="Issue_BatteryNotFound_Body" xml:space="preserve"><value>لا يرى ويندوز بطارية، لذلك لا تُحسب طاقة الشحن. أغلق الجهاز وتأكد من توصيل البطارية. إذا كان في إعدادات BIOS خيار للبطارية فتأكد من تفعيله، أو استعد الإعدادات الافتراضية إذا لم تكن متأكدًا.</value></data>
+  <data name="Issue_BatteryDisabled_Title" xml:space="preserve"><value>حساس البطارية معطل</value></data>
+  <data name="Issue_BatteryDisabled_Body" xml:space="preserve"><value>هو معطل في ويندوز وليس في BIOS. افتح إدارة الأجهزة ثم البطاريات، واضغط بالزر الأيمن على "Microsoft ACPI-Compliant Control Method Battery" واختر تمكين الجهاز.</value></data>
+  <data name="Issue_BatteryDriverError_Title" xml:space="preserve"><value>مشكلة في تعريف حساس البطارية</value></data>
+  <data name="Issue_BatteryDriverError_Body" xml:space="preserve"><value>افتح إدارة الأجهزة ثم البطاريات، وألغِ تثبيت "Microsoft ACPI-Compliant Control Method Battery" ثم أعد التشغيل. سيثبته ويندوز من جديد.</value></data>
+  <data name="Issue_BatteryNoRate_Title" xml:space="preserve"><value>لا ترسل البطارية قراءة استهلاكها</value></data>
+  <data name="Issue_BatteryNoRate_Body" xml:space="preserve"><value>تعطي بطارية هذا اللابتوب نسبة الشحن دون القدرة بالواط، لذلك لا تُحسب طاقة الشحن. قد يحل تحديث BIOS من الشركة المصنعة هذه المشكلة.</value></data>
+  <data name="Issue_CpuDriverMissing_Title" xml:space="preserve"><value>حساس المعالج يحتاج إلى تعريف</value></data>
+  <data name="Issue_CpuDriverMissing_Body" xml:space="preserve"><value>تعريف PawnIO غير مثبت، لذلك لا تُحسب طاقة المعالج. شغّل برنامج تثبيت WattCost مرة أخرى لإضافته.</value></data>
+  <data name="Issue_CpuNoReading_Title" xml:space="preserve"><value>حساس المعالج لا يعطي قراءة</value></data>
+  <data name="Issue_CpuNoReading_Body" xml:space="preserve"><value>لا تُحسب طاقة المعالج حاليًا. أعد تشغيل الكمبيوتر. إذا استمر ذلك فقد لا يكون معالجك مدعومًا بعد، لذا نرجو الإبلاغ عنه.</value></data>
+  <data name="Nav_Alerts.Content" xml:space="preserve"><value>التنبيهات</value></data>
+  <data name="Averages_Since" xml:space="preserve"><value>المتوسط محسوب منذ {0}</value></data>
+  <data name="Averages_Reset.Content" xml:space="preserve"><value>بدء المتوسط من جديد</value></data>
+  <data name="Head_Part.Text" xml:space="preserve"><value>المكوّن</value></data>
+  <data name="Head_Now.Text" xml:space="preserve"><value>الآن</value></data>
+  <data name="Head_Average.Text" xml:space="preserve"><value>المتوسط</value></data>
+  <data name="Alerts_Title.Text" xml:space="preserve"><value>التنبيهات</value></data>
+  <data name="Limit_Title.Text" xml:space="preserve"><value>الحد اليومي للتكلفة</value></data>
+  <data name="Limit_Body.Text" xml:space="preserve"><value>يصلك إشعار عندما تبلغ تكلفة كهرباء اليوم هذا المبلغ. يعمل ذلك ما دام WattCost مفتوحًا أو ظاهرًا بجانب الساعة.</value></data>
+  <data name="Limit_NoPrice.Title" xml:space="preserve"><value>حدد سعر الكهرباء</value></data>
+  <data name="Limit_NoPrice.Message" xml:space="preserve"><value>سيعمل الحد اليومي بعد إدخال سعر الكيلوواط ساعة.</value></data>
+  <data name="Field_LimitOn.Header" xml:space="preserve"><value>تنبيهي عند بلوغ الحد اليومي</value></data>
+  <data name="Field_LimitOn.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="Field_LimitOn.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Field_Limit.Header" xml:space="preserve"><value>المبلغ الذي يصلني التنبيه عنده</value></data>
+  <data name="Limit_Save.Content" xml:space="preserve"><value>حفظ الحد</value></data>
+  <data name="Limit_Saved" xml:space="preserve"><value>تم حفظ الحد.</value></data>
+  <data name="Limit_Bad" xml:space="preserve"><value>أدخل مبلغًا أكبر من صفر.</value></data>
+  <data name="PowerLimit_Title.Text" xml:space="preserve"><value>حد استهلاك الطاقة</value></data>
+  <data name="PowerLimit_Body.Text" xml:space="preserve"><value>يصلك إشعار عندما يستهلك الجهاز هذا القدر من الطاقة لنحو 10 ثوانٍ، سواء كان موصولًا بالكهرباء أو يعمل على البطارية. لا تُحتسب الارتفاعات القصيرة. ولا يصلك إشعار جديد إلا بعد بقاء الاستهلاك تحت الحد لمدة دقيقة.</value></data>
+  <data name="Field_PowerLimitOn.Header" xml:space="preserve"><value>تنبيهي عند ارتفاع الاستهلاك</value></data>
+  <data name="Field_PowerLimitOn.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="Field_PowerLimitOn.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Field_PowerLimit.Header" xml:space="preserve"><value>الحد الذي يصلني التنبيه عنده (واط)</value></data>
+  <data name="PowerLimit_Now" xml:space="preserve"><value>الآن: {0}</value></data>
+  <data name="PowerLimit_Save.Content" xml:space="preserve"><value>حفظ حد الاستهلاك</value></data>
+  <data name="PowerLimit_Bad" xml:space="preserve"><value>أدخل عددًا من 1 إلى 10,000 واط.</value></data>
+  <data name="Alert_Power_Title" xml:space="preserve"><value>بلغ الاستهلاك الحد المحدد</value></data>
+  <data name="Alert_Power_Body" xml:space="preserve"><value>يستهلك الجهاز الآن {0}، والحد الذي حددته هو {1}.</value></data>
+  <data name="Alerts_History.Text" xml:space="preserve"><value>أحدث التنبيهات</value></data>
+  <data name="Alerts_Empty.Text" xml:space="preserve"><value>لا توجد تنبيهات بعد. ستظهر هنا تنبيهات التكلفة اليومية وارتفاع الاستهلاك ومشكلات الحساسات.</value></data>
+  <data name="Alerts_Clear.Content" xml:space="preserve"><value>مسح القائمة</value></data>
+  <data name="Alert_Limit_Title" xml:space="preserve"><value>بلغت تكلفة اليوم الحد المحدد</value></data>
+  <data name="Alert_Limit_Body" xml:space="preserve"><value>تكلفة كهرباء اليوم هي {0}، والحد الذي حددته هو {1}.</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>فتح WattCost</value></data>
+  <data name="Tray_Reports" xml:space="preserve"><value>التقارير</value></data>
+  <data name="Tray_Alerts" xml:space="preserve"><value>التنبيهات</value></data>
+  <data name="Tray_Settings" xml:space="preserve"><value>السعر والإعدادات</value></data>
+  <data name="Tray_Widget" xml:space="preserve"><value>إظهار الأداة</value></data>
+  <data name="Tray_Startup" xml:space="preserve"><value>التشغيل مع بدء ويندوز</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>إغلاق البرنامج مع استمرار القياس</value></data>
+  <data name="Tray_Today" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Calibration_Declined" xml:space="preserve"><value>لم تبدأ المعايرة لأنك لم توافق على طلب إذن المسؤول من ويندوز.</value></data>
+  <data name="CalibrationFailed_ScreenOff" xml:space="preserve"><value>ظلت الشاشة مطفأة لفترة طويلة. أبقِ غطاء اللابتوب مفتوحًا وحاول مرة أخرى.</value></data>
+  <data name="Calibration_NotStarted" xml:space="preserve"><value>تعذر بدء المعايرة. أعد تشغيل الكمبيوتر وحاول مرة أخرى.</value></data>
+  <data name="Live_NowWall" xml:space="preserve"><value>الطاقة المسحوبة من الكهرباء الآن</value></data>
+  <data name="Live_NowBattery" xml:space="preserve"><value>الطاقة المسحوبة من البطارية الآن</value></data>
+  <data name="Live_TotalWall" xml:space="preserve"><value>الإجمالي من المقبس</value></data>
+  <data name="Live_TotalBattery" xml:space="preserve"><value>الإجمالي من البطارية (من حساسها)</value></data>
+  <data name="Calibration_Load" xml:space="preserve"><value>جارٍ القياس أثناء انشغال المعالج بأعلى أداء. الدقائق المتبقية: {0}.</value></data>
+  <data name="Calibration_Rest" xml:space="preserve"><value>جارٍ القياس. من فضلك لا تستخدم اللابتوب. الدقائق المتبقية: {0}.</value></data>
+  <data name="Field_Load.Header" xml:space="preserve"><value>محولات الجهد والمراوح، نسبة من قراءة الحساسات (%)</value></data>
+  <data name="LookupReplace_Title" xml:space="preserve"><value>هل تريد استبدال قيم الشاشة؟</value></data>
+  <data name="LookupReplace_Body" xml:space="preserve"><value>قيم الشاشة الحالية قيست على هذا الجهاز أو أدخلتها بنفسك. أما قيم الإنترنت فمأخوذة من شاشات مشابهة، وغالبًا ما تكون أقل دقة.</value></data>
+  <data name="LookupReplace_Action" xml:space="preserve"><value>استبدال</value></data>
+  <data name="Tray_ExitAll" xml:space="preserve"><value>خروج نهائي وإيقاف القياس</value></data>
+  <data name="StopFailed_Title" xml:space="preserve"><value>ما زال WattCost يقيس الاستهلاك</value></data>
+  <data name="StopFailed_Body" xml:space="preserve"><value>لم يسمح ويندوز لـ WattCost بإيقاف خدمة القياس. أعد تثبيت WattCost ثم حاول مرة أخرى.</value></data>
+  <data name="Calibration_FullLoad" xml:space="preserve"><value>جارٍ القياس أثناء عمل المعالج وكارت الشاشة بأقصى حمل كما في الألعاب الثقيلة. ستزداد الحرارة وقد يرتفع صوت المراوح. الدقائق المتبقية: {0}.</value></data>
+  <data name="CalibrationResult_Title.Text" xml:space="preserve"><value>متوسطات آخر معايرة</value></data>
+  <data name="Calibration_Summary" xml:space="preserve"><value>أُجريت في {0}. استهلاك اللابتوب بالكامل هو قراءة حساس البطارية، والمعالج وكارت الشاشة جزء منها ولا يُضافان مرة أخرى. متوسط الفرق بين حساب WattCost وقراءة حساس البطارية هو {1}.</value></data>
+  <data name="Head_Step.Text" xml:space="preserve"><value>الخطوة</value></data>
+  <data name="Head_Sensors.Text" xml:space="preserve"><value>الحساسات</value></data>
+  <data name="Head_Others.Text" xml:space="preserve"><value>بدون حساس</value></data>
+  <data name="Head_Battery.Text" xml:space="preserve"><value>اللابتوب بالكامل</value></data>
+  <data name="Head_Difference.Text" xml:space="preserve"><value>الفرق</value></data>
+  <data name="CalibrationStep_Screen" xml:space="preserve"><value>الشاشة عند {0}%</value></data>
+  <data name="CalibrationStep_Rest" xml:space="preserve"><value>في وضع الراحة</value></data>
+  <data name="CalibrationStep_Processor" xml:space="preserve"><value>المعالج مشغول</value></data>
+  <data name="CalibrationStep_ProcessorAndGraphics" xml:space="preserve"><value>المعالج وكارت الشاشة مشغولان</value></data>
+</root>

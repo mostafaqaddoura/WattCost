@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/WattCost.App/WattCost.App.csproj" />
+    <Project Path="src/WattCost.Core/WattCost.Core.csproj" />
+    <Project Path="src/WattCost.Service/WattCost.Service.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WattCost.Tests/WattCost.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,45 @@
+<Window
+    x:Class="WattCost.App.Views.WidgetWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid x:Name="Root" Background="{ThemeResource WidgetSurfaceBrush}" Padding="12,6,12,10" RowSpacing="2">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid ColumnSpacing="2">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Grid x:Name="DragArea" Background="Transparent">
+        <TextBlock x:Uid="Widget_Today" Style="{StaticResource FigureLabel}" VerticalAlignment="Center" />
+      </Grid>
+      <Button x:Uid="Widget_Price" Grid.Column="1" Click="OnPrice" Style="{StaticResource SubtleButtonStyle}" Padding="6" AutomationProperties.AutomationId="WidgetPrice">
+        <FontIcon Glyph="&#xE713;" FontSize="12" />
+      </Button>
+      <Button x:Uid="Widget_Open" Grid.Column="2" Click="OnOpen" Style="{StaticResource SubtleButtonStyle}" Padding="6" AutomationProperties.AutomationId="WidgetOpen">
+        <FontIcon Glyph="&#xE8A7;" FontSize="12" />
+      </Button>
+      <Button x:Uid="Widget_Close" Grid.Column="3" Click="OnClose" Style="{StaticResource SubtleButtonStyle}" Padding="6" AutomationProperties.AutomationId="WidgetClose">
+        <FontIcon Glyph="&#xE711;" FontSize="12" />
+      </Button>
+    </Grid>
+    <Viewbox Grid.Row="1" Height="36" HorizontalAlignment="Left" StretchDirection="DownOnly">
+      <TextBlock Text="{x:Bind Live.TodayCost, Mode=OneWay}" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.AutomationId="WidgetCost" />
+    </Viewbox>
+    <TextBlock Grid.Row="2" Text="{x:Bind Live.TodayEnergy, Mode=OneWay}" Style="{StaticResource MutedText}" />
+    <Grid Grid.Row="3" ColumnSpacing="8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Text="{x:Bind Live.Status, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" VerticalAlignment="Bottom" />
+      <TextBlock Grid.Column="1" Text="{x:Bind Live.Watts, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Bottom" />
+    </Grid>
+  </Grid>
+</Window>

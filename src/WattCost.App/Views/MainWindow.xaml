@@ -1,0 +1,41 @@
+<Window
+    x:Class="WattCost.App.Views.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Window.SystemBackdrop>
+    <MicaBackdrop />
+  </Window.SystemBackdrop>
+  <Grid x:Name="Root">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <TitleBar x:Name="AppTitleBar" Title="WattCost" />
+    <NavigationView x:Name="Nav" Grid.Row="1" IsBackButtonVisible="Collapsed" IsSettingsVisible="False"
+                    OpenPaneLength="220" SelectionChanged="OnSelectionChanged" DisplayModeChanged="OnDisplayModeChanged">
+      <NavigationView.MenuItems>
+        <NavigationViewItem x:Uid="Nav_Live" Tag="Live" AutomationProperties.AutomationId="NavLive">
+          <NavigationViewItem.Icon><FontIcon Glyph="&#xE945;" /></NavigationViewItem.Icon>
+        </NavigationViewItem>
+        <NavigationViewItem x:Uid="Nav_Reports" Tag="Reports" AutomationProperties.AutomationId="NavReports">
+          <NavigationViewItem.Icon><FontIcon Glyph="&#xE9D2;" /></NavigationViewItem.Icon>
+        </NavigationViewItem>
+        <NavigationViewItem x:Uid="Nav_Device" Tag="Device" AutomationProperties.AutomationId="NavDevice">
+          <NavigationViewItem.Icon><FontIcon Glyph="&#xE7F8;" /></NavigationViewItem.Icon>
+        </NavigationViewItem>
+        <NavigationViewItem x:Uid="Nav_Alerts" Tag="Alerts" AutomationProperties.AutomationId="NavAlerts">
+          <NavigationViewItem.Icon><FontIcon Glyph="&#xEA8F;" /></NavigationViewItem.Icon>
+          <NavigationViewItem.InfoBadge>
+            <InfoBadge Value="{x:Bind Alerts.Unread, Mode=OneWay}" Visibility="{x:Bind ShowCount(Alerts.Unread), Mode=OneWay}" />
+          </NavigationViewItem.InfoBadge>
+        </NavigationViewItem>
+      </NavigationView.MenuItems>
+      <NavigationView.FooterMenuItems>
+        <NavigationViewItem x:Uid="Nav_Settings" Tag="Settings" AutomationProperties.AutomationId="NavSettings">
+          <NavigationViewItem.Icon><FontIcon Glyph="&#xE713;" /></NavigationViewItem.Icon>
+        </NavigationViewItem>
+      </NavigationView.FooterMenuItems>
+      <Frame x:Name="ContentFrame" />
+    </NavigationView>
+  </Grid>
+</Window>

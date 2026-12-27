@@ -1,0 +1,22 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Product>WattCost</Product>
+    <Authors>Mostafa Qaddora</Authors>
+    <Company>Mostafa Qaddora</Company>
+    <Copyright>Copyright (c) 2026 Mostafa Qaddora</Copyright>
+    <!-- "owner/name" on GitHub. Empty turns the update check off. -->
+    <GitHubRepository>mostafaqaddoura/WattCost</GitHubRepository>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <Deterministic>true</Deterministic>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- Without this, self-contained builds also download the ASP.NET and WPF runtimes, which nothing here uses. -->
+    <DisableTransitiveFrameworkReferenceDownloads>true</DisableTransitiveFrameworkReferenceDownloads>
+  </PropertyGroup>
+</Project>
