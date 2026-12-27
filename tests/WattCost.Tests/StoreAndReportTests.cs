@@ -20,7 +20,7 @@ public sealed class StoreAndReportTests : IDisposable
         store.Add([Kwh(Samples.Noon, 1)]);
 
         var report = Report(store, ReportGrouping.Day);
-        Assert.Equal(new Money("EGP", 5m), Assert.Single(report.Total.Costs));
+        Assert.Equal(new Money("EGP", 5m), report.Total.Cost);
         Assert.Equal(2, report.Total.TotalKwh, 9);
         Assert.Equal(10, report.Total.MarginPercent, 6);
     }
@@ -32,7 +32,7 @@ public sealed class StoreAndReportTests : IDisposable
         store.Add([Kwh(Samples.Noon, 2)]);
         Assert.True(Report(store, ReportGrouping.Day).HasUnpricedUsage);
         store.SetPrice(new Price(1.5m, "$"), Samples.Noon);
-        Assert.Equal(3m, Report(store, ReportGrouping.Day).Total.Costs[0].Amount);
+        Assert.Equal(3m, Report(store, ReportGrouping.Day).Total.Cost!.Amount);
     }
 
     [Fact]
@@ -51,14 +51,53 @@ public sealed class StoreAndReportTests : IDisposable
     }
 
     [Fact]
-    public void Two_currencies_are_never_added_together()
+    public void Changing_the_currency_only_changes_the_sign()
+    {
+        using var store = new UsageStore(_path);
+        store.SetPrice(new Price(2m, "$"), Samples.Noon);
+        store.Add([Kwh(Samples.Noon, 1)]);
+        store.SetPrice(new Price(2m, "₪"), Samples.Noon);
+        Assert.Equal(new Money("₪", 2m), Report(store, ReportGrouping.Day).Total.Cost);
+        store.Add([Kwh(Samples.Noon, 1)]);
+        store.SetPrice(new Price(5m, "EGP"), Samples.Noon);
+        store.Add([Kwh(Samples.Noon, 1)]);
+        Assert.Equal(new Money("EGP", 9m), Report(store, ReportGrouping.Day).Total.Cost);
+        Assert.Equal(new Price(5m, "EGP"), store.CurrentPrice);
+    }
+
+    [Fact]
+    public void Records_with_two_signs_from_an_older_version_get_the_newest()
+    {
+        using (var store = new UsageStore(_path))
+        {
+            store.SetPrice(new Price(2m, "$"), Samples.Noon);
+            store.Add([Kwh(Samples.Noon, 1)]);
+            store.SetPrice(new Price(3m, "₪"), Samples.Noon);
+            store.Add([Kwh(Samples.Noon, 1)]);
+        }
+        using (var db = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={_path};Pooling=False"))
+        {
+            db.Open();
+            using var old = db.CreateCommand();
+            old.CommandText = "UPDATE prices SET currency='$' WHERE id=1";
+            Assert.Equal(1, old.ExecuteNonQuery());
+        }
+        using var again = new UsageStore(_path);
+        Assert.Equal(new Money("₪", 5m), Report(again, ReportGrouping.Day).Total.Cost);
+        Assert.Equal(new Price(3m, "₪"), again.CurrentPrice);
+    }
+
+    [Fact]
+    public void Deleting_removes_only_the_chosen_days()
     {
         using var store = new UsageStore(_path);
         store.SetPrice(new Price(1m, "$"), Samples.Noon);
-        store.Add([Kwh(Samples.Noon, 1)]);
-        store.SetPrice(new Price(1m, "€"), Samples.Noon);
-        store.Add([Kwh(Samples.Noon, 1)]);
-        Assert.Equal(2, Report(store, ReportGrouping.Day).Total.Costs.Count);
+        var day = new DateOnly(2026, 12, 26);
+        var (from, to) = UsageReport.UtcRange(day, day, TimeZoneInfo.Utc);
+        store.Add([Kwh(from.AddSeconds(-1), 1), Kwh(from, 2), Kwh(to.AddSeconds(-1), 3), Kwh(to, 4)]);
+        store.Delete(from, to);
+        Assert.Equal([1000, 4000], store.Read(from.AddDays(-1), to.AddDays(1)).Select(s => s.WallWh));
+        Assert.Equal(new Price(1m, "$"), store.CurrentPrice);
     }
 
     [Theory]

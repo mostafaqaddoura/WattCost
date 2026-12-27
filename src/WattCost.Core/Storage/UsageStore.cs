@@ -4,7 +4,7 @@ using WattCost.Core.Energy;
 
 namespace WattCost.Core.Storage;
 
-/// <summary>Price of one kWh. The currency is a label the user types; nothing is converted.</summary>
+/// <summary>Price of one kWh. The currency is only a sign the user types: changing it never changes or converts an amount.</summary>
 public sealed record Price(decimal PerKwh, string Currency);
 
 /// <summary>Energy used in one quarter of an hour at one price. Price is null when none was set yet.</summary>
@@ -15,7 +15,7 @@ public sealed record UsageSlot(DateTimeOffset Start, double Seconds, double Meas
 
 /// <summary>
 /// The usage history. Quarter-hour slots keep the file small and still fit time zones with :30 and :45 offsets.
-/// Each slot keeps the price it was recorded with, so a new price never rewrites old costs.
+/// Each slot keeps the price it was recorded with, so a new price never rewrites old costs. All prices share one currency sign.
 /// </summary>
 public sealed class UsageStore : IDisposable
 {
@@ -41,6 +41,8 @@ public sealed class UsageStore : IDisposable
                 PRIMARY KEY(slot, price_id)) WITHOUT ROWID;
             CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID;
             PRAGMA user_version=1;
+            -- Up to version 1.0.0 every price kept its own sign.
+            UPDATE prices SET currency=(SELECT currency FROM prices ORDER BY id DESC LIMIT 1);
             """);
         using var c = Command("SELECT id, micros, currency FROM prices ORDER BY id DESC LIMIT 1");
         using var r = c.ExecuteReader();
@@ -56,6 +58,15 @@ public sealed class UsageStore : IDisposable
         {
             if (price == CurrentPrice) return;
             using var transaction = _db.BeginTransaction();
+            using var rename = Command("UPDATE prices SET currency=$c", ("$c", price.Currency));
+            rename.Transaction = transaction;
+            rename.ExecuteNonQuery();
+            if (price.PerKwh == CurrentPrice?.PerKwh)
+            {
+                transaction.Commit();
+                CurrentPrice = price;
+                return;
+            }
             using var insert = Command("INSERT INTO prices(micros, currency, since) VALUES($m, $c, $s) RETURNING id",
                 ("$m", (long)decimal.Round(price.PerKwh * MicrosPerUnit)), ("$c", price.Currency), ("$s", now.ToUnixTimeSeconds()));
             insert.Transaction = transaction;
@@ -95,6 +106,19 @@ public sealed class UsageStore : IDisposable
         }
     }
 
+    /// <summary>Deletes the same slots that <see cref="Read"/> gives.</summary>
+    public void Delete(DateTimeOffset from, DateTimeOffset to)
+    {
+        lock (_gate)
+        {
+            using var c = Command("DELETE FROM usage WHERE slot >= $from AND slot < $to", ("$from", FirstSlot(from)), ("$to", EndSlot(to)));
+            c.ExecuteNonQuery();
+        }
+    }
+
+    private static long FirstSlot(DateTimeOffset from) => from.ToUnixTimeSeconds() / SlotSeconds;
+    private static long EndSlot(DateTimeOffset to) => (to.ToUnixTimeSeconds() + SlotSeconds - 1) / SlotSeconds;
+
     public IReadOnlyList<UsageSlot> Read(DateTimeOffset from, DateTimeOffset to)
     {
         lock (_gate)
@@ -103,7 +127,7 @@ public sealed class UsageStore : IDisposable
                 SELECT slot, seconds, measured_wh, estimated_wh, loss_wh, margin_wh, micros, currency
                 FROM usage LEFT JOIN prices ON prices.id = usage.price_id
                 WHERE slot >= $from AND slot < $to ORDER BY slot
-                """, ("$from", from.ToUnixTimeSeconds() / SlotSeconds), ("$to", (to.ToUnixTimeSeconds() + SlotSeconds - 1) / SlotSeconds));
+                """, ("$from", FirstSlot(from)), ("$to", EndSlot(to)));
             using var r = c.ExecuteReader();
             var list = new List<UsageSlot>();
             while (r.Read())

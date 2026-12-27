@@ -73,7 +73,7 @@
   <data name="Device_Reset.Content" xml:space="preserve"><value>استعادة القيم التقديرية</value></data>
   <data name="Settings_Title.Text" xml:space="preserve"><value>السعر والإعدادات</value></data>
   <data name="Settings_Price.Text" xml:space="preserve"><value>سعر الكهرباء</value></data>
-  <data name="Settings_PriceBody.Text" xml:space="preserve"><value>أدخل سعر الكيلوواط ساعة من فاتورة الكهرباء، واسم أي عملة. يُطبق السعر الجديد من الآن، ولا تتغير التكاليف السابقة.</value></data>
+  <data name="Settings_PriceBody.Text" xml:space="preserve"><value>أدخل سعر الكيلوواط ساعة من فاتورة الكهرباء، واسم أي عملة. يُطبق السعر الجديد من الآن، ولا تتغير التكاليف السابقة. تغيير العملة يغيّر الرمز بجانب الأرقام فقط.</value></data>
   <data name="Field_Price.Header" xml:space="preserve"><value>سعر الكيلوواط ساعة</value></data>
   <data name="Field_Currency.Header" xml:space="preserve"><value>العملة</value></data>
   <data name="Field_Currency.PlaceholderText" xml:space="preserve"><value>جنيه، $، €</value></data>
@@ -160,6 +160,15 @@
   <data name="Report_SaveFailed" xml:space="preserve"><value>تعذر حفظ التقرير. إذا كان الملف مفتوحًا في برنامج آخر، فأغلقه وحاول مرة أخرى.</value></data>
   <data name="Report_BadRange" xml:space="preserve"><value>تاريخ النهاية قبل تاريخ البداية.</value></data>
   <data name="Report_TooLong" xml:space="preserve"><value>اختر فترة أقصر. عند العرض بالساعة، أطول فترة هي سنة واحدة.</value></data>
+  <data name="Reports_Delete.Content" xml:space="preserve"><value>حذف السجلات</value></data>
+  <data name="Delete_Shown.Text" xml:space="preserve"><value>الفترة المعروضة</value></data>
+  <data name="Delete_All.Text" xml:space="preserve"><value>كل السجلات</value></data>
+  <data name="Delete_Title" xml:space="preserve"><value>حذف السجلات؟</value></data>
+  <data name="Delete_ShownBody" xml:space="preserve"><value>سيُحذف الاستهلاك والتكلفة من {0} إلى {1}. يبقى السعر والمعايرة والإعدادات كما هي. لا يمكن التراجع عن الحذف، لذا احفظ تقريرًا أولًا إذا أردت الاحتفاظ بنسخة.</value></data>
+  <data name="Delete_AllBody" xml:space="preserve"><value>سيُحذف كل الاستهلاك والتكلفة المسجلة، بما فيها بيانات اليوم. يبقى السعر والمعايرة والإعدادات كما هي. لا يمكن التراجع عن الحذف، لذا احفظ تقريرًا أولًا إذا أردت الاحتفاظ بنسخة.</value></data>
+  <data name="Delete_Action" xml:space="preserve"><value>حذف</value></data>
+  <data name="Delete_Done" xml:space="preserve"><value>تم حذف السجلات.</value></data>
+  <data name="Delete_Failed" xml:space="preserve"><value>تعذر حذف السجلات. حاول مرة أخرى بعد قليل.</value></data>
   <data name="Device_Saved" xml:space="preserve"><value>تم الحفظ.</value></data>
   <data name="Device_BadValues" xml:space="preserve"><value>أدخل رقمًا في كل خانة. يجب أن تكون الكفاءة بين 50 و100.</value></data>
   <data name="Lookup_Exact" xml:space="preserve"><value>تم العثور على طرازك في قاعدة بيانات ENERGY STAR: {0}.</value></data>

@@ -25,8 +25,8 @@ public static class TextFormat
         return CultureInfo.ReadOnly(culture);
     }
 
-    public static string Money(this IText text, IReadOnlyList<Money> costs) =>
-        string.Join(" + ", costs.Select(c => $"{c.Amount.ToString(c.Amount is > 0 and < 0.01m ? "N4" : "N2", text.Culture)} {c.Currency}"));
+    public static string Money(this IText text, Money cost) =>
+        $"{cost.Amount.ToString(cost.Amount is > 0 and < 0.01m ? "N4" : "N2", text.Culture)} {cost.Currency}";
 
     public static string Kwh(this IText text, double kwh) => $"{kwh.ToString(kwh < 10 ? "N3" : "N1", text.Culture)} {text["Unit_Kwh"]}";
 

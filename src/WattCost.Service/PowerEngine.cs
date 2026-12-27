@@ -108,21 +108,15 @@ internal sealed class PowerEngine : IDisposable
             _lastAsked = _time.GetTimestamp();
             if (_last is not { } s || _power is not { } p) throw new ServiceException("Starting");
             if (_today is null) Flush();
-            return new LiveStatus(s, p, s.Battery.AcOnline, _today!.TotalKwh + PendingKwh, WithPending(_today.Costs),
-                _month!.TotalKwh + PendingKwh, WithPending(_month.Costs), Issues(s), _calibration?.Status, _averages.Current, _store.CurrentPrice?.Currency);
+            return new LiveStatus(s, p, s.Battery.AcOnline, _today!.TotalKwh + PendingKwh, WithPending(_today.Cost),
+                _month!.TotalKwh + PendingKwh, WithPending(_month.Cost), Issues(s), _calibration?.Status, _averages.Current);
         }
     }
 
     private double PendingKwh => _pending.Sum(x => x.WallWh) / 1000;
 
-    private List<Money> WithPending(IReadOnlyList<Money> costs)
-    {
-        if (_store.CurrentPrice is not { } price) return [.. costs];
-        var extra = (decimal)PendingKwh * price.PerKwh;
-        var known = costs.Any(c => c.Currency == price.Currency);
-        return [.. costs.Select(c => c.Currency == price.Currency ? c with { Amount = c.Amount + extra } : c),
-            .. known ? Array.Empty<Money>() : [new Money(price.Currency, extra)]];
-    }
+    private Money? WithPending(Money? cost) => _store.CurrentPrice is { } price
+        ? new Money(price.Currency, (cost?.Amount ?? 0) + (decimal)PendingKwh * price.PerKwh) : null;
 
     private List<SensorIssue> Issues(SensorSnapshot s)
     {
@@ -153,6 +147,19 @@ internal sealed class PowerEngine : IDisposable
         TimeZoneInfo.ClearCachedData();
         var (from, to) = UsageReport.UtcRange(r.From, r.To, TimeZoneInfo.Local);
         return UsageReport.Build(_device.DisplayName, r.From, r.To, r.Grouping, _store.Read(from, to), TimeZoneInfo.Local);
+    }
+
+    public void DeleteRecords(DeleteRequest request)
+    {
+        lock (_gate)
+        {
+            // Usage not saved yet belongs to the records too.
+            Flush();
+            TimeZoneInfo.ClearCachedData();
+            var (from, to) = UsageReport.UtcRange(request.From, request.To, TimeZoneInfo.Local);
+            _store.Delete(from, to);
+            Flush();
+        }
     }
 
     public void SetPrice(Price price)

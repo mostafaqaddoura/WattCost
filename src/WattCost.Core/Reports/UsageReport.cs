@@ -6,8 +6,8 @@ public enum ReportGrouping { Hour, Day, Month }
 
 public sealed record Money(string Currency, decimal Amount);
 
-/// <summary>One line of a report. Several costs appear only if the user changed currency during the period.</summary>
-public sealed record ReportRow(DateTime Start, double Hours, double MeasuredKwh, double EstimatedKwh, double LossKwh, double MarginKwh, IReadOnlyList<Money> Costs)
+/// <param name="Cost">Null while no price is set.</param>
+public sealed record ReportRow(DateTime Start, double Hours, double MeasuredKwh, double EstimatedKwh, double LossKwh, double MarginKwh, Money? Cost)
 {
     public double TotalKwh => MeasuredKwh + EstimatedKwh + LossKwh;
     public double AverageWatts => Hours > 0 ? TotalKwh * 1000 / Hours : 0;
@@ -51,9 +51,10 @@ public sealed record UsageReport(string Device, DateOnly From, DateOnly To, Repo
     private static ReportRow Row(DateTime start, IEnumerable<UsageSlot> slots)
     {
         var list = slots.ToList();
-        var costs = list.Where(s => s.Price is not null).GroupBy(s => s.Price!.Currency)
-            .Select(g => new Money(g.Key, g.Sum(s => (decimal)s.WallWh / 1000 * s.Price!.PerKwh))).ToList();
+        // Every price has the same currency sign, so the amounts simply add up.
+        var cost = list.FirstOrDefault(s => s.Price is not null)?.Price is { } price
+            ? new Money(price.Currency, list.Sum(s => (decimal)s.WallWh / 1000 * (s.Price?.PerKwh ?? 0))) : null;
         return new ReportRow(start, list.Sum(s => s.Seconds) / 3600, list.Sum(s => s.MeasuredWh) / 1000,
-            list.Sum(s => s.EstimatedWh) / 1000, list.Sum(s => s.LossWh) / 1000, list.Sum(s => s.MarginWh) / 1000, costs);
+            list.Sum(s => s.EstimatedWh) / 1000, list.Sum(s => s.LossWh) / 1000, list.Sum(s => s.MarginWh) / 1000, cost);
     }
 }

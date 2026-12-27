@@ -21,11 +21,9 @@ public sealed class ExcelReport : IReportExporter
         sheet.Cell(3, 1).SetValue(text.Format("Report_Period", report.From.ToString("d MMMM yyyy", text.Culture), report.To.ToString("d MMMM yyyy", text.Culture)));
         sheet.Cell(4, 1).SetValue(text["Report_Method"]).Style.Font.SetFontColor(XLColor.FromHtml("#666666"));
 
-        // One cost column per currency, because amounts in different currencies can't be added.
         const int header = 6;
-        var currencies = report.Total.Costs.Select(c => c.Currency).ToList();
         string[] headings = [text["Col_Time"], text["Col_Hours"], text["Col_Measured"], text["Col_Estimated"], text["Col_Loss"], text["Col_Total"], text["Col_Margin"],
-            .. currencies.Select(c => $"{text["Col_Cost"]} ({c})")];
+            .. report.Total.Cost is { } total ? [$"{text["Col_Cost"]} ({total.Currency})"] : Array.Empty<string>()];
         for (var i = 0; i < headings.Length; i++) sheet.Cell(header, i + 1).SetValue(headings[i]);
         sheet.Range(header, 1, header, headings.Length).Style.Font.SetBold().Fill.SetBackgroundColor(XLColor.FromHtml("#257DE0")).Font.SetFontColor(XLColor.White);
 
@@ -45,20 +43,20 @@ public sealed class ExcelReport : IReportExporter
             sheet.Cell(line, 5).SetValue(row.LossKwh);
             sheet.Cell(line, 6).SetValue(row.TotalKwh);
             sheet.Cell(line, 7).SetValue(row.MarginPercent / 100);
-            foreach (var cost in row.Costs) sheet.Cell(line, 8 + currencies.IndexOf(cost.Currency)).SetValue(cost.Amount);
+            if (row.Cost is { } cost) sheet.Cell(line, 8).SetValue(cost.Amount);
         }
 
         if (line > header)
         {
-            var total = line + 1;
-            sheet.Cell(total, 1).SetValue(text["Row_Total"]);
+            var last = line + 1;
+            sheet.Cell(last, 1).SetValue(text["Row_Total"]);
             for (var column = 2; column <= headings.Length; column++)
             {
-                if (column == 7) { sheet.Cell(total, column).SetValue(report.Total.MarginPercent / 100); continue; }
+                if (column == 7) { sheet.Cell(last, column).SetValue(report.Total.MarginPercent / 100); continue; }
                 var letter = sheet.Column(column).ColumnLetter();
-                sheet.Cell(total, column).FormulaA1 = $"SUM({letter}{header + 1}:{letter}{line})";
+                sheet.Cell(last, column).FormulaA1 = $"SUM({letter}{header + 1}:{letter}{line})";
             }
-            sheet.Range(total, 1, total, headings.Length).Style.Font.SetBold().Border.SetTopBorder(XLBorderStyleValues.Thin);
+            sheet.Range(last, 1, last, headings.Length).Style.Font.SetBold().Border.SetTopBorder(XLBorderStyleValues.Thin);
             sheet.Range(header, 1, line, headings.Length).SetAutoFilter();
         }
 
@@ -68,7 +66,7 @@ public sealed class ExcelReport : IReportExporter
         sheet.Column(2).Style.NumberFormat.Format = "0.0";
         sheet.Columns(3, 6).Style.NumberFormat.Format = "0.000";
         sheet.Column(7).Style.NumberFormat.Format = "0.0%";
-        if (currencies.Count > 0) sheet.Columns(8, 7 + currencies.Count).Style.NumberFormat.Format = "#,##0.00";
+        sheet.Column(8).Style.NumberFormat.Format = "#,##0.00";
         sheet.Column(1).Width = 22;
         sheet.Columns(2, headings.Length).Width = 16;
         sheet.SheetView.FreezeRows(header);

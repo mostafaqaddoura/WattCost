@@ -86,10 +86,20 @@ public sealed partial class AlertsViewModel : ObservableObject
     public void Check(LiveStatus status)
     {
         ArgumentNullException.ThrowIfNull(status);
-        (Currency, NeedsPrice) = (status.Currency ?? "", status.Currency is null);
+        (Currency, NeedsPrice) = (status.TodayCost?.Currency ?? "", status.TodayCost is null);
+        if (!NeedsPrice) UseCurrency(Currency);
         CheckIssues(status.Issues);
         CheckCost(status);
         CheckPower(status);
+    }
+
+    /// <summary>Older cost alerts take the new sign too, with the same amounts.</summary>
+    private void UseCurrency(string currency)
+    {
+        bool IsOther(Alert a) => a is { Issue: null, Watts: null } && a.Currency != currency;
+        if (!_history.Alerts.Any(IsOther)) return;
+        Save(_history with { Alerts = [.. _history.Alerts.Select(a => IsOther(a) ? a with { Currency = currency } : a)] });
+        for (var i = 0; i < Rows.Count; i++) Rows[i] = Row(_history.Alerts[i]);
     }
 
     private void CheckPower(LiveStatus status)
@@ -105,7 +115,7 @@ public sealed partial class AlertsViewModel : ObservableObject
     private void CheckCost(LiveStatus status)
     {
         var p = _preferences.Current;
-        if (!p.DailyLimitOn || status.TodayCosts.FirstOrDefault(c => c.Currency == status.Currency) is not { } cost || cost.Amount < p.DailyLimit) return;
+        if (!p.DailyLimitOn || status.TodayCost is not { } cost || cost.Amount < p.DailyLimit) return;
         var now = _time.GetLocalNow();
         var today = DateOnly.FromDateTime(now.DateTime);
         // Once a day, and once more only if the user raises the limit and passes that too.
@@ -139,7 +149,7 @@ public sealed partial class AlertsViewModel : ObservableObject
         if (a.Issue is { } issue) return new AlertRow(_text[$"Issue_{issue}_Title"], _text[$"Issue_{issue}_Body"], time);
         return a.Watts is { } watts
             ? new AlertRow(_text["Alert_Power_Title"], _text.Format("Alert_Power_Body", _text.Watts(watts), _text.Watts(a.WattLimit)), time)
-            : new AlertRow(_text["Alert_Limit_Title"], _text.Format("Alert_Limit_Body", _text.Money([new(a.Currency, a.Cost)]), _text.Money([new(a.Currency, a.Limit)])), time);
+            : new AlertRow(_text["Alert_Limit_Title"], _text.Format("Alert_Limit_Body", _text.Money(new(a.Currency, a.Cost)), _text.Money(new(a.Currency, a.Limit))), time);
     }
 
     partial void OnLimitOnChanged(bool value)

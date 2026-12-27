@@ -13,9 +13,9 @@ public enum SensorIssue { BatteryNotFound, BatteryDisabled, BatteryDriverError, 
 
 public sealed record LiveStatus(
     SensorSnapshot Sensors, PowerBreakdown Power, bool Counting,
-    double TodayKwh, IReadOnlyList<Money> TodayCosts, double MonthKwh, IReadOnlyList<Money> MonthCosts,
+    double TodayKwh, Money? TodayCost, double MonthKwh, Money? MonthCost,
     IReadOnlyList<SensorIssue> Issues, CalibrationStatus? Calibration,
-    PowerAverages Averages, string? Currency)
+    PowerAverages Averages)
 {
     /// <summary>What the device uses now: from the wall, or on battery what the battery's own sensor gives.</summary>
     [JsonIgnore] public double? TotalWatts => Counting ? Power.WallWatts : Sensors.Battery.DischargeWatts;
@@ -24,6 +24,12 @@ public sealed record LiveStatus(
 public sealed record DeviceSettings(DeviceInfo Device, DeviceProfile Profile, Price? Price, CalibrationReport? LastCalibration);
 
 public sealed record ReportRequest(DateOnly From, DateOnly To, ReportGrouping Grouping);
+
+/// <summary>The days to delete, both included. Always explicit, so that a damaged request can never mean everything.</summary>
+public sealed record DeleteRequest(DateOnly From, DateOnly To)
+{
+    public static DeleteRequest Everything { get; } = new(new DateOnly(2000, 1, 1), new DateOnly(9000, 12, 31));
+}
 
 /// <summary>Thrown when the background service can't be reached or refuses a request.</summary>
 public sealed class ServiceException(string message, Exception? inner = null) : Exception(message, inner);
@@ -34,6 +40,7 @@ public interface IPowerService
     Task<LiveStatus> GetLiveAsync(CancellationToken ct);
     Task<DeviceSettings> GetSettingsAsync(CancellationToken ct);
     Task<UsageReport> GetReportAsync(ReportRequest request, CancellationToken ct);
+    Task DeleteRecordsAsync(DeleteRequest request, CancellationToken ct);
     Task SetPriceAsync(Price price, CancellationToken ct);
     Task SetProfileAsync(DeviceProfile profile, CancellationToken ct);
     Task ResetProfileAsync(CancellationToken ct);
@@ -42,7 +49,7 @@ public interface IPowerService
     Task ResetAveragesAsync(CancellationToken ct);
 }
 
-public enum PipeCommand { Live, Settings, Report, SetPrice, SetProfile, ResetProfile, StartCalibration, CancelCalibration, ResetAverages }
+public enum PipeCommand { Live, Settings, Report, SetPrice, SetProfile, ResetProfile, StartCalibration, CancelCalibration, ResetAverages, DeleteRecords }
 
 public sealed record PipeRequest(PipeCommand Command, JsonElement? Body);
 
@@ -82,6 +89,8 @@ public static class Validation
     public static bool IsValid(ReportRequest r) =>
         r.To >= r.From && r.To.DayNumber - r.From.DayNumber <= (r.Grouping == ReportGrouping.Hour ? MaxHourlyDays : MaxReportDays)
         && r.From.Year >= 2000 && r.To.Year <= 9000;
+
+    public static bool IsValid(DeleteRequest r) => r.To >= r.From && r.From >= DeleteRequest.Everything.From && r.To <= DeleteRequest.Everything.To;
 
     private static bool Watts(double w) => w is >= 0 and <= 2000;
 }

@@ -25,7 +25,7 @@ public sealed partial class ReportsViewModel(IPowerService service, IAppShell sh
     [ObservableProperty] public partial IReadOnlyList<ReportLine> Lines { get; private set; } = [];
     [ObservableProperty] public partial UsageReport? Report { get; private set; }
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(ExportPdfCommand), nameof(ExportExcelCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ExportPdfCommand), nameof(ExportExcelCommand), nameof(DeleteShownCommand))]
     public partial bool CanExport { get; private set; }
 
     partial void OnFromChanged(DateTimeOffset value) => RangeChanged();
@@ -78,8 +78,8 @@ public sealed partial class ReportsViewModel(IPowerService service, IAppShell sh
         string N(double v, string format) => v.ToString(format, text.Culture);
         _report = r;
         Lines = [.. r.Rows.Select(x => new ReportLine(text.RowLabel(x.Start, r.Grouping), N(x.Hours, "N1"), N(x.MeasuredKwh, "N3"), N(x.EstimatedKwh, "N3"),
-            N(x.LossKwh, "N3"), N(x.TotalKwh, "N3"), x.Costs.Count > 0 ? text.Money(x.Costs) : "-"))];
-        TotalCost = r.Total.Costs.Count > 0 ? text.Money(r.Total.Costs) : text["Price_NotSet"];
+            N(x.LossKwh, "N3"), N(x.TotalKwh, "N3"), x.Cost is { } cost ? text.Money(cost) : "-"))];
+        TotalCost = r.Total.Cost is { } total ? text.Money(total) : text["Price_NotSet"];
         TotalEnergy = text.Kwh(r.Total.TotalKwh);
         Average = text.Watts(r.Total.AverageWatts);
         Margin = "±" + text.Percent(r.Total.MarginPercent);
@@ -88,6 +88,26 @@ public sealed partial class ReportsViewModel(IPowerService service, IAppShell sh
         Message = "";
         Report = r;
         State = LoadState.Ready;
+    }
+
+    /// <summary>Deletes the period on screen, which can differ from dates picked but not loaded yet.</summary>
+    [RelayCommand(CanExecute = nameof(CanExport))]
+    private Task DeleteShownAsync()
+    {
+        string Day(DateOnly d) => d.ToString("d MMMM yyyy", text.Culture);
+        return _report is { } r ? DeleteAsync(new DeleteRequest(r.From, r.To), "Delete_ShownBody", Day(r.From), Day(r.To)) : Task.CompletedTask;
+    }
+
+    [RelayCommand]
+    private Task DeleteAllAsync() => DeleteAsync(DeleteRequest.Everything, "Delete_AllBody");
+
+    private async Task DeleteAsync(DeleteRequest request, string bodyKey, params object[] values)
+    {
+        if (!await shell.ConfirmDeleteAsync(bodyKey, values)) return;
+        try { await service.DeleteRecordsAsync(request, CancellationToken.None); }
+        catch (ServiceException) { Message = text["Delete_Failed"]; return; }
+        await LoadCommand.ExecuteAsync(null);
+        if (State == LoadState.Ready) Message = text["Delete_Done"];
     }
 
     [RelayCommand(CanExecute = nameof(CanExport))]

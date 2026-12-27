@@ -53,8 +53,8 @@ public sealed class EngineAndViewModelTests : IDisposable
         var after = _engine.GetLive();
         Assert.True(before.Counting);
         Assert.Equal(after.TodayKwh, before.TodayKwh, 12);
-        Assert.Equal(after.TodayKwh * 2, (double)after.TodayCosts[0].Amount, 9);
-        Assert.Equal((double)after.TodayCosts[0].Amount, (double)before.TodayCosts[0].Amount, 9);
+        Assert.Equal(after.TodayKwh * 2, (double)after.TodayCost!.Amount, 9);
+        Assert.Equal((double)after.TodayCost!.Amount, (double)before.TodayCost!.Amount, 9);
     }
 
     [Fact]
@@ -62,9 +62,9 @@ public sealed class EngineAndViewModelTests : IDisposable
     {
         _engine.SetPrice(new Price(1, "EGP"));
         Feed(101, () => Samples.Plugged());
-        var first = _engine.GetLive().TodayCosts[0].Amount;
+        var first = _engine.GetLive().TodayCost!.Amount;
         _engine.SetPrice(new Price(10, "EGP"));
-        Assert.Equal((double)first, (double)_engine.GetLive().TodayCosts[0].Amount, 9);
+        Assert.Equal((double)first, (double)_engine.GetLive().TodayCost!.Amount, 9);
     }
 
     [Fact]
@@ -252,7 +252,7 @@ public sealed class EngineAndViewModelTests : IDisposable
         Assert.Equal(20, prefs.Current.DailyLimit);
         Feed(2, () => Samples.Plugged());
         var live = _engine.GetLive();
-        LiveStatus Costing(decimal amount) => live with { TodayCosts = [new("EGP", 500), new("$", amount)], Currency = "$" };
+        LiveStatus Costing(decimal amount) => live with { TodayCost = new("$", amount) };
 
         alerts.Check(live);
         Assert.True(alerts.NeedsPrice);
@@ -278,6 +278,11 @@ public sealed class EngineAndViewModelTests : IDisposable
         _time.Advance(TimeSpan.FromDays(1));
         alerts.Check(Costing(31));
         Assert.Equal(3, raised.Count);
+
+        alerts.Check(live with { TodayCost = new("₪", 31) });   // the user changed the sign
+        Assert.Equal(3, raised.Count);
+        Assert.Contains("31.00 ₪", alerts.Rows[0].Body, StringComparison.Ordinal);
+        Assert.All(store.Saved.Alerts, a => Assert.Equal("₪", a.Currency));
 
         alerts.LimitOn = false;
         _time.Advance(TimeSpan.FromDays(1));
@@ -459,6 +464,49 @@ public sealed class EngineAndViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task Records_are_deleted_only_after_a_yes()
+    {
+        _engine.SetPrice(new Price(2, "₪"));
+        Feed(100, () => Samples.Plugged());
+        _engine.Flush();
+        _time.Advance(TimeSpan.FromDays(1));
+        Feed(100, () => Samples.Plugged());
+        var month = _engine.GetLive().MonthKwh;
+
+        var no = new ReportsViewModel(new Direct(_engine), new Shell { Answer = false }, _text, _time);
+        await no.DeleteAllCommand.ExecuteAsync(null);
+        Assert.Equal(month, _engine.GetLive().MonthKwh, 12);
+
+        // Only today, together with what is not saved yet. Yesterday and the price stay.
+        var shell = new Shell();
+        var vm = new ReportsViewModel(new Direct(_engine), shell, _text, _time);
+        Assert.False(vm.DeleteShownCommand.CanExecute(null));
+        await vm.SelectRangeCommand.ExecuteAsync("Today");
+        await vm.DeleteShownCommand.ExecuteAsync(null);
+        Assert.Equal("Delete_ShownBody", shell.Asked);
+        Assert.True(vm.IsEmpty);
+        Assert.Equal(_text["Delete_Done"], vm.Message);
+        var live = _engine.GetLive();
+        Assert.Equal(0, live.TodayKwh);
+        Assert.Equal(new Money("₪", 0), live.TodayCost);
+        Assert.InRange(live.MonthKwh, month * 0.4, month * 0.6);
+
+        await vm.DeleteAllCommand.ExecuteAsync(null);
+        Assert.Equal(0, _engine.GetLive().MonthKwh);
+        Assert.Equal(new Price(2, "₪"), _store.CurrentPrice);
+        Feed(10, () => Samples.Plugged());
+        Assert.True(_engine.GetLive().TodayKwh > 0);
+    }
+
+    [Fact]
+    public void Bad_delete_requests_are_refused()
+    {
+        Assert.True(Validation.IsValid(DeleteRequest.Everything));
+        Assert.False(Validation.IsValid(new DeleteRequest(default, default)));
+        Assert.False(Validation.IsValid(new DeleteRequest(new DateOnly(2026, 12, 2), new DateOnly(2026, 12, 1))));
+    }
+
+    [Fact]
     public async Task Edited_values_are_marked_as_manual_and_bad_ones_refused()
     {
         var vm = new DeviceViewModel(new Direct(_engine), new EnergyStarClient(new HttpClient()), new Prefs(), new Shell(), _text);
@@ -503,6 +551,7 @@ public sealed class EngineAndViewModelTests : IDisposable
         public Task<LiveStatus> GetLiveAsync(CancellationToken ct) => Get(e => e.GetLive());
         public Task<DeviceSettings> GetSettingsAsync(CancellationToken ct) => Get(e => e.GetSettings());
         public Task<UsageReport> GetReportAsync(ReportRequest request, CancellationToken ct) => Get(e => e.GetReport(request));
+        public Task DeleteRecordsAsync(DeleteRequest request, CancellationToken ct) => Do(e => e.DeleteRecords(request));
         public Task SetPriceAsync(Price price, CancellationToken ct) => Do(e => e.SetPrice(price));
         public Task SetProfileAsync(DeviceProfile profile, CancellationToken ct) => Do(e => e.SetProfile(profile));
         public Task ResetProfileAsync(CancellationToken ct) => Do(e => e.ResetProfile());
@@ -544,6 +593,7 @@ public sealed class EngineAndViewModelTests : IDisposable
         public CalibrationStart Start { get; init; }
         public Task<CalibrationStart> StartCalibrationAsync() => Task.FromResult(Start);
         public Task<bool> ConfirmAsync(string titleKey, string bodyKey, string actionKey) { Asked = titleKey; return Task.FromResult(Answer); }
+        public Task<bool> ConfirmDeleteAsync(string bodyKey, params object[] values) => ConfirmAsync(bodyKey, "", "");
         public bool Answer { get; init; } = true;
         public string Asked { get; private set; } = "";
         public void ApplyTheme(string theme) { }

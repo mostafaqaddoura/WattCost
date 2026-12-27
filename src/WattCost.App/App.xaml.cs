@@ -10,6 +10,7 @@ using Microsoft.Windows.AppLifecycle;
 using Microsoft.Windows.Storage.Pickers;
 using WattCost.App.Services;
 using WattCost.App.Views;
+using WattCost.Core;
 using WattCost.Core.Calibration;
 using WattCost.Core.Device;
 using WattCost.Core.Ipc;
@@ -239,7 +240,13 @@ public sealed partial class App : Application, IAppShell, IDisposable
         return true;
     }
 
-    public async Task<bool> ConfirmAsync(string titleKey, string bodyKey, string actionKey)
+    public Task<bool> ConfirmAsync(string titleKey, string bodyKey, string actionKey) =>
+        AskAsync(_text[titleKey], _text[bodyKey], _text[actionKey], ContentDialogButton.Primary);
+
+    public Task<bool> ConfirmDeleteAsync(string bodyKey, params object[] values) =>
+        AskAsync(_text["Delete_Title"], _text.Format(bodyKey, values), _text["Delete_Action"], ContentDialogButton.Close);
+
+    private async Task<bool> AskAsync(string title, string body, string action, ContentDialogButton defaultButton)
     {
         if (_main?.Content is not FrameworkElement root) return false;
         var dialog = new ContentDialog
@@ -247,11 +254,11 @@ public sealed partial class App : Application, IAppShell, IDisposable
             XamlRoot = root.XamlRoot,
             RequestedTheme = root.RequestedTheme,
             FlowDirection = root.FlowDirection,
-            Title = _text[titleKey],
-            Content = new TextBlock { Text = _text[bodyKey], TextWrapping = TextWrapping.Wrap },
-            PrimaryButtonText = _text[actionKey],
+            Title = title,
+            Content = new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap },
+            PrimaryButtonText = action,
             CloseButtonText = _text["Action_Cancel"],
-            DefaultButton = ContentDialogButton.Primary
+            DefaultButton = defaultButton
         };
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }

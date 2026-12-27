@@ -69,7 +69,7 @@ public sealed class PdfReport : IReportExporter
             c.Item().Text(label).FontSize(8).FontColor(Muted);
             c.Item().Text(value).FontSize(14).SemiBold();
         });
-        Figure(text["Report_Cost"], r.Total.Costs.Count > 0 ? text.Money(r.Total.Costs) : text["Price_NotSet"]);
+        Figure(text["Report_Cost"], r.Total.Cost is { } cost ? text.Money(cost) : text["Price_NotSet"]);
         Figure(text["Report_Energy"], text.Kwh(r.Total.TotalKwh));
         Figure(text["Report_Average"], text.Watts(r.Total.AverageWatts));
         Figure(text["Report_Margin"], "±" + text.Percent(r.Total.MarginPercent));
@@ -130,7 +130,7 @@ public sealed class PdfReport : IReportExporter
         void Row(string label, ReportRow row, string background, bool bold)
         {
             string N(double v, string f) => v.ToString(f, text.Culture);
-            string[] values = [label, N(row.Hours, "N1"), N(row.MeasuredKwh, "N3"), N(row.EstimatedKwh, "N3"), N(row.LossKwh, "N3"), N(row.TotalKwh, "N3"), row.Costs.Count > 0 ? text.Money(row.Costs) : "-"];
+            string[] values = [label, N(row.Hours, "N1"), N(row.MeasuredKwh, "N3"), N(row.EstimatedKwh, "N3"), N(row.LossKwh, "N3"), N(row.TotalKwh, "N3"), row.Cost is { } cost ? text.Money(cost) : "-"];
             for (var i = 0; i < values.Length; i++)
             {
                 var cell = Align(t.Cell().BorderTop(bold ? 1 : 0).BorderColor(Muted).Background(background).PaddingVertical(3).PaddingHorizontal(3), i).Text(values[i]);

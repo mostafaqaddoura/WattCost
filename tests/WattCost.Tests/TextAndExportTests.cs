@@ -81,13 +81,13 @@ public partial class TextAndExportTests
         book.RecalculateAllFormulas();
         Assert.Equal(XLDataType.DateTime, sheet.Cell(7, 1).DataType);
         Assert.Equal(report.Total.TotalKwh, sheet.Cell(7 + report.Rows.Count, 6).GetDouble(), 6);
-        Assert.Equal((double)report.Total.Costs[0].Amount, sheet.Cell(7 + report.Rows.Count, 8).GetDouble(), 6);
+        Assert.Equal((double)report.Total.Cost!.Amount, sheet.Cell(7 + report.Rows.Count, 8).GetDouble(), 6);
     }
 
     [Fact]
     public void Arabic_uses_the_gregorian_year_and_a_plain_decimal_point()
     {
-        Assert.Equal("1.80 EGP", Arabic.Money([new Money("EGP", 1.8m)]));
+        Assert.Equal("1.80 EGP", Arabic.Money(new Money("EGP", 1.8m)));
         Assert.Contains("2026", Arabic.RowLabel(new DateTime(2026, 12, 26), ReportGrouping.Day), StringComparison.Ordinal);
     }
 

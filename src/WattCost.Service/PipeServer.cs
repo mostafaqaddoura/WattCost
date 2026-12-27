@@ -76,6 +76,7 @@ internal sealed partial class PipeServer(PowerEngine engine, ILogger<PipeServer>
             case PipeCommand.Live: return Ok(engine.GetLive());
             case PipeCommand.Settings: return Ok(engine.GetSettings());
             case PipeCommand.Report: return Ok(engine.GetReport(Body<ReportRequest>(request, Validation.IsValid)));
+            case PipeCommand.DeleteRecords: engine.DeleteRecords(Body<DeleteRequest>(request, Validation.IsValid)); break;
             case PipeCommand.SetPrice: engine.SetPrice(Body<Price>(request, Validation.IsValid)); break;
             case PipeCommand.SetProfile: engine.SetProfile(Body<DeviceProfile>(request, Validation.IsValid)); break;
             case PipeCommand.ResetProfile: engine.ResetProfile(); break;

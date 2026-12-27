@@ -76,14 +76,14 @@ public sealed partial class LiveViewModel(IPowerService service, IText text) : O
     private void Show(LiveStatus s)
     {
         IsCounting = s.Counting;
-        NeedsPrice = s.TodayCosts.Count == 0;
+        NeedsPrice = s.TodayCost is null;
         var total = s.TotalWatts;
         Watts = text.Watts(total);
         NowLabel = text[s.Counting ? "Live_NowWall" : "Live_NowBattery"];
         TotalLabel = text[s.Counting ? "Live_TotalWall" : "Live_TotalBattery"];
-        TodayCost = NeedsPrice ? text["Price_NotSet"] : text.Money(s.TodayCosts);
+        TodayCost = s.TodayCost is { } today ? text.Money(today) : text["Price_NotSet"];
         TodayEnergy = text.Kwh(s.TodayKwh);
-        MonthCost = NeedsPrice ? text["Price_NotSet"] : text.Money(s.MonthCosts);
+        MonthCost = s.MonthCost is { } month ? text.Money(month) : text["Price_NotSet"];
         MonthEnergy = text.Kwh(s.MonthKwh);
         Margin = s.Counting ? "±" + text.Percent(s.Power.MarginPercent) : "";
         Status = text[!s.Counting ? "Status_OnBattery" : s.Sensors.Battery.Charging ? "Status_Charging" : "Status_PluggedIn"];

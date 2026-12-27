@@ -15,7 +15,7 @@ public sealed record AppPreferences
     public bool LookedUpOnline { get; init; }
     public bool StartupWasSet { get; init; }
     public bool DailyLimitOn { get; init; } = true;
-    /// <summary>In the currency of the electricity price.</summary>
+    /// <summary>A plain number, shown with the currency sign of the electricity price.</summary>
     public decimal DailyLimit { get; init; } = 20;
     /// <summary>Off until the user chooses a value, because a usual power differs too much between devices.</summary>
     public bool PowerLimitOn { get; init; }
@@ -36,6 +36,8 @@ public interface IAppShell
     /// <returns>False when the user cancelled.</returns>
     Task<bool> SaveReportAsync(string suggestedName, IReportExporter exporter, UsageReport report);
     Task<bool> ConfirmAsync(string titleKey, string bodyKey, string actionKey);
+    /// <summary>Asks before something is deleted for good. Cancel is the button that Enter presses.</summary>
+    Task<bool> ConfirmDeleteAsync(string bodyKey, params object[] values);
     /// <summary>Windows asks for administrator approval first, because calibration controls the screen.</summary>
     Task<CalibrationStart> StartCalibrationAsync();
     bool StartsWithWindows { get; set; }

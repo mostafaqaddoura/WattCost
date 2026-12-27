@@ -26,8 +26,8 @@ It is useful in other places and situations too:
 
 - Live power and today's cost, on the dashboard and in a small desktop widget
 - Power of each part, with averages, marked as measured or estimated
-- Reports by hour, day and month, saved as PDF or Excel
-- Your own price per kWh, in any currency
+- Reports by hour, day and month, saved as PDF or Excel, and a button to delete old records
+- Your own price per kWh, with any currency sign. Changing the sign never changes or converts the numbers
 - Alerts for a daily cost, a power in watts, and sensor problems
 - A guided calibration for laptops, which measures what has no sensor of its own
 - Counts while plugged in and stops on battery
