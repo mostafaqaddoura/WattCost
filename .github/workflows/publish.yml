@@ -1,0 +1,21 @@
+# Publishes the draft that build.yml made for a version tag, once its notes are in docs/releases.
+name: publish
+on:
+  push:
+    branches: [main]
+    paths: ['docs/releases/v*.md']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Add the notes and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)
+          gh release edit "v$version" --title "WattCost $version" --notes-file "docs/releases/v$version.md" --draft=false --latest
