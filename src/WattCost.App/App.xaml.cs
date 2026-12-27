@@ -130,7 +130,7 @@ public sealed partial class App : Application, IAppShell, IDisposable
         : Live.IsCounting ? $"WattCost: {Live.Watts}\n{_text["Tray_Today"]}: {Live.TodayCost}"
         : $"WattCost: {Live.Watts}\n{Live.Status}\n{_text["Tray_Today"]}: {Live.TodayCost}";
 
-    private IReadOnlyList<TrayItem> TrayMenu() =>
+    private TrayItem[] TrayMenu() =>
     [
         new(_text["Tray_Open"], () => ShowMain()),
         new(_text["Tray_Reports"], () => ShowMain("Reports")),

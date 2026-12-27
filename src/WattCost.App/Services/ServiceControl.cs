@@ -19,7 +19,7 @@ internal static class ServiceControl
         const int failed = -1;
         try
         {
-            using var process = Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "sc.exe"), [command, Name]) { UseShellExecute = false, CreateNoWindow = true });
+            using var process = Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "sc.exe"), (string[])[command, Name]) { UseShellExecute = false, CreateNoWindow = true });
             if (process is null) return failed;
             using var timeout = new CancellationTokenSource(Limit);
             await process.WaitForExitAsync(timeout.Token);
