@@ -109,7 +109,7 @@ public partial class TextAndExportTests
         var slots = Enumerable.Range(0, days * 24).Where(h => h % 24 is > 7 and < 23)
             .Select(h => new Core.Storage.UsageSlot(new DateTimeOffset(from.ToDateTime(TimeOnly.MinValue).AddHours(h), TimeSpan.Zero), 3600,
                 20 + h % 7 * 6, 9, 5, 4, new Core.Storage.Price(2.35m, "EGP"))).ToList();
-        return UsageReport.Build("MSI GF63 Thin 10SC", from, from.AddDays(days - 1), grouping, slots, TimeZoneInfo.Utc);
+        return UsageReport.Build("MSI GF63 Thin 10SC", Samples.Account, from, from.AddDays(days - 1), grouping, slots, TimeZoneInfo.Utc);
     }
 
     [GeneratedRegex(@"\{\d+\}")]

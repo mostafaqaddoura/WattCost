@@ -38,11 +38,12 @@ builder.Services.AddSingleton(sp =>
     return new SensorHub(new CpuSensor(), nvidia,
         DeviceScanner.HasOtherDiscreteGpu() ? new OtherGpuSensor() : null, new Screen(), sp.GetRequiredService<TimeProvider>());
 });
+builder.Services.AddSingleton<IUserSessions, UserSessions>();
 builder.Services.AddSingleton<DeviceControl>();
 builder.Services.AddSingleton<LoadGenerator>();
 builder.Services.AddSingleton(sp => new PowerEngine(
     sp.GetRequiredService<UsageStore>(), sp.GetRequiredService<WattCost.Core.Device.DeviceInfo>(), sp.GetRequiredService<TimeProvider>(),
-    sp.GetRequiredService<DeviceControl>(), sp.GetRequiredService<LoadGenerator>().Set, DeviceScanner.FindBatteryIssue, IsPawnIoInstalled()));
+    sp.GetRequiredService<DeviceControl>(), sp.GetRequiredService<LoadGenerator>().Set, DeviceScanner.FindBatteryIssue, IsPawnIoInstalled(), sp.GetRequiredService<IUserSessions>()));
 builder.Services.AddHostedService<SamplingWorker>();
 builder.Services.AddHostedService<PipeServer>();
 await builder.Build().RunAsync();

@@ -263,22 +263,26 @@ public sealed partial class App : Application, IAppShell, IDisposable
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
 
-    public async Task<CalibrationStart> StartCalibrationAsync()
+    public Task<AdminResult> StartCalibrationAsync() => RunAsAdministratorAsync(Program.CalibrateArgument);
+
+    public Task<AdminResult> ChooseAccountAsync(string profileId) => RunAsAdministratorAsync($"{Program.ChooseAccountArgument} {profileId}");
+
+    private async Task<AdminResult> RunAsAdministratorAsync(string arguments)
     {
         try
         {
-            var start = new ProcessStartInfo(Environment.ProcessPath!, Program.CalibrateArgument) { UseShellExecute = true, Verb = "runas" };
+            var start = new ProcessStartInfo(Environment.ProcessPath!, arguments) { UseShellExecute = true, Verb = "runas" };
             using var process = Process.Start(start);
-            if (process is null) return CalibrationStart.Failed;
+            if (process is null) return AdminResult.Failed;
             await process.WaitForExitAsync(_closing.Token);
-            return process.ExitCode == 0 ? CalibrationStart.Started : CalibrationStart.Failed;
+            return process.ExitCode == 0 ? AdminResult.Done : AdminResult.Failed;
         }
         catch (Win32Exception e)
         {
             const int cancelledByUser = 1223;
-            if (e.NativeErrorCode == cancelledByUser) return CalibrationStart.Declined;
+            if (e.NativeErrorCode == cancelledByUser) return AdminResult.Declined;
             Log.Error(e);
-            return CalibrationStart.Failed;
+            return AdminResult.Failed;
         }
     }
 

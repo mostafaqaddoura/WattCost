@@ -14,10 +14,13 @@ public sealed record ReportRow(DateTime Start, double Hours, double MeasuredKwh,
     public double MarginPercent => TotalKwh > 0 ? MarginKwh / TotalKwh * 100 : 0;
 }
 
-public sealed record UsageReport(string Device, DateOnly From, DateOnly To, ReportGrouping Grouping, IReadOnlyList<ReportRow> Rows, ReportRow Total, bool HasUnpricedUsage)
+/// <summary>A Windows user whose usage is recorded separately. Id is the Windows security identifier.</summary>
+public sealed record UserAccount(string Id, string Name);
+
+public sealed record UsageReport(string Device, UserAccount Profile, DateOnly From, DateOnly To, ReportGrouping Grouping, IReadOnlyList<ReportRow> Rows, ReportRow Total, bool HasUnpricedUsage)
 {
     /// <param name="to">Last day, included.</param>
-    public static UsageReport Build(string device, DateOnly from, DateOnly to, ReportGrouping grouping, IReadOnlyList<UsageSlot> slots, TimeZoneInfo zone)
+    public static UsageReport Build(string device, UserAccount profile, DateOnly from, DateOnly to, ReportGrouping grouping, IReadOnlyList<UsageSlot> slots, TimeZoneInfo zone)
     {
         ArgumentNullException.ThrowIfNull(slots);
         var inRange = slots
@@ -26,7 +29,7 @@ public sealed record UsageReport(string Device, DateOnly From, DateOnly To, Repo
             .ToList();
         var rows = inRange.GroupBy(x => Start(x.Local, grouping)).OrderBy(g => g.Key)
             .Select(g => Row(g.Key, g.Select(x => x.Slot))).ToList();
-        return new UsageReport(device, from, to, grouping, rows,
+        return new UsageReport(device, profile, from, to, grouping, rows,
             Row(from.ToDateTime(TimeOnly.MinValue), inRange.Select(x => x.Slot)), inRange.Any(x => x.Slot.Price is null));
     }
 

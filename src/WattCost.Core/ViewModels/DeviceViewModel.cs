@@ -191,8 +191,8 @@ public sealed partial class DeviceViewModel(IPowerService service, EnergyStarCli
         if (!await shell.ConfirmAsync("CalibrationStart_Title", "CalibrationStart_Body", "CalibrationStart_Action")) return;
         CalibrationProblem = await shell.StartCalibrationAsync() switch
         {
-            CalibrationStart.Started => "",
-            CalibrationStart.Declined => text["Calibration_Declined"],
+            AdminResult.Done => "",
+            AdminResult.Declined => text["Calibration_Declined"],
             _ => text["Calibration_NotStarted"]
         };
     }

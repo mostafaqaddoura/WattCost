@@ -16,6 +16,12 @@
       <Button x:Uid="Price_Save" Click="OnSave" Style="{StaticResource AccentButtonStyle}" AutomationProperties.AutomationId="SavePrice" />
       <TextBlock Text="{x:Bind Vm.PriceMessage, Mode=OneWay}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" AutomationProperties.AutomationId="PriceMessage" />
 
+      <TextBlock x:Uid="Settings_Profile" Style="{StaticResource SectionTitle}" />
+      <TextBlock x:Uid="Settings_ProfileBody" Style="{StaticResource MutedText}" TextWrapping="Wrap" MaxWidth="700" HorizontalAlignment="Left" />
+      <ComboBox x:Uid="Field_Profile" ItemsSource="{x:Bind Vm.Accounts, Mode=OneWay}" SelectedIndex="{x:Bind Vm.AccountIndex, Mode=TwoWay}" MinWidth="220" AutomationProperties.AutomationId="ProfileBox" />
+      <Button x:Uid="Profile_Use" Command="{x:Bind Vm.ChooseAccountCommand}" AutomationProperties.AutomationId="UseProfile" />
+      <TextBlock Text="{x:Bind Vm.AccountMessage, Mode=OneWay}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" AutomationProperties.AutomationId="ProfileMessage" />
+
       <TextBlock x:Uid="Settings_App" Style="{StaticResource SectionTitle}" />
       <ComboBox x:Uid="Field_Language" SelectedIndex="{x:Bind Vm.LanguageIndex, Mode=TwoWay}" MinWidth="220" AutomationProperties.AutomationId="LanguageBox">
         <ComboBoxItem x:Uid="Language_System" />

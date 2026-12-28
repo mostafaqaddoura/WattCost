@@ -21,6 +21,7 @@ public sealed class EngineAndViewModelTests : IDisposable
     private readonly UsageStore _store;
     private readonly PowerEngine _engine;
     private bool _busy;
+    private readonly Users _users = new();
     private readonly FakeScreen _screen = new() { Brightness = 40 };
 
     public EngineAndViewModelTests()
@@ -32,7 +33,7 @@ public sealed class EngineAndViewModelTests : IDisposable
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     private PowerEngine NewEngine(DeviceInfo device, bool driver) =>
-        new(_store, device, _time, _screen, x => _busy = x, () => SensorIssue.BatteryDisabled, driver);
+        new(_store, device, _time, _screen, x => _busy = x, () => SensorIssue.BatteryDisabled, driver, _users);
 
     private void Feed(int seconds, Func<SensorSnapshot> snapshot)
     {
@@ -163,7 +164,7 @@ public sealed class EngineAndViewModelTests : IDisposable
     [Fact]
     public async Task Declined_approval_is_explained()
     {
-        var vm = new DeviceViewModel(new Direct(_engine), new EnergyStarClient(new HttpClient()), new Prefs(), new Shell { Start = CalibrationStart.Declined }, _text);
+        var vm = new DeviceViewModel(new Direct(_engine), new EnergyStarClient(new HttpClient()), new Prefs(), new Shell { Start = AdminResult.Declined }, _text);
         await vm.StartCalibrationCommand.ExecuteAsync(null);
         Assert.Equal(_text["Calibration_Declined"], vm.CalibrationText);
     }
@@ -499,11 +500,129 @@ public sealed class EngineAndViewModelTests : IDisposable
     }
 
     [Fact]
+    public void Usage_counts_for_the_user_at_the_screen()
+    {
+        _engine.SetPrice(new Price(2, "₪"));
+        Feed(100, () => Samples.Plugged());
+        var mine = _engine.GetLive().TodayKwh;
+        _users.Current = Samples.Other;
+        Feed(50, () => Samples.Plugged());
+        Assert.Equal(mine, _engine.GetLive().TodayKwh, 12);
+        Assert.InRange(_engine.GetLive(Samples.Other).TodayKwh, mine * 0.4, mine * 0.6);
+        Assert.Equal("MSI", _engine.GetLive(Samples.Other).Profile);
+
+        // At the sign-in screen, and after a restart there, the last user goes on.
+        _users.Current = null;
+        Feed(50, () => Samples.Plugged());
+        _engine.Flush();
+        using var restarted = NewEngine(Samples.Laptop, true);
+        for (var i = 0; i < 3; i++) { _time.Advance(TimeSpan.FromSeconds(1)); restarted.Add(Samples.Plugged() with { Time = _time.GetUtcNow() }, true); }
+        Assert.Equal(mine, restarted.GetLive().TodayKwh, 12);
+        Assert.InRange(restarted.GetLive(Samples.Other).TodayKwh, mine * 0.9, mine * 1.1);
+    }
+
+    [Fact]
+    public void Old_records_go_to_the_user_at_the_screen_not_to_one_in_the_background()
+    {
+        _store.Add(UsageStore.Unassigned, [new EnergySlice(Samples.Noon, 900, 1000, 0, 0, 0)]);
+        Assert.Throws<ServiceException>(() => _engine.GetLive(Samples.Other));
+        Assert.Equal(0, _engine.GetReport(Samples.Other, new ReportRequest(new DateOnly(2026, 12, 25), new DateOnly(2026, 12, 27), ReportGrouping.Day)).Total.TotalKwh);
+        Feed(1, () => Samples.Plugged());
+        Assert.Equal(1, _engine.GetLive().TodayKwh, 9);
+        Assert.Equal(0, _engine.GetLive(Samples.Other).TodayKwh);
+    }
+
+    [Fact]
+    public void Another_profile_needs_approval_and_lasts_until_signing_out()
+    {
+        Feed(100, () => Samples.Plugged());
+        var mine = _engine.GetLive().TodayKwh;
+        _users.Current = Samples.Other;
+        Assert.Equal(PipeProtocol.NeedsAdministrator, Assert.Throws<ServiceException>(() => _engine.ChooseAccount(Samples.Other, Samples.User.Sid, () => false)).Message);
+        Assert.Throws<ServiceException>(() => _engine.ChooseAccount(Samples.Other, "S-1-5-21-9", () => true));
+        Assert.Equal(0, _engine.GetLive(Samples.Other).TodayKwh);
+
+        _engine.ChooseAccount(Samples.Other, Samples.User.Sid, () => true);
+        Feed(100, () => Samples.Plugged());
+        Assert.Equal("mosta", _engine.GetLive(Samples.Other).Profile);
+        Assert.InRange(_engine.GetLive(Samples.Other).TodayKwh, mine * 1.9, mine * 2.1);
+        Assert.Equal(_engine.GetLive().TodayKwh, _engine.GetLive(Samples.Other).TodayKwh, 12);
+        var accounts = _engine.GetAccounts(Samples.Other);
+        Assert.Equal((Samples.Other.Sid, Samples.User.Sid), (accounts.SignedIn, accounts.Chosen));
+        Assert.Equal(["MSI", "mosta"], accounts.All.Select(a => a.Name));
+
+        // An update restarts the service, but the user is still signed in.
+        _engine.Flush();
+        using (var restarted = NewEngine(Samples.Laptop, true))
+        {
+            restarted.Add(Samples.Plugged(), true);
+            Assert.Equal("mosta", restarted.GetLive(Samples.Other).Profile);
+        }
+
+        var next = Samples.Other with { LogonTime = 300 };
+        Assert.Equal("MSI", _engine.GetLive(next).Profile);
+        Assert.Equal(0, _engine.GetLive(next).TodayKwh);
+        _engine.ChooseAccount(Samples.Other, Samples.Other.Sid, () => false);
+        Assert.Equal("MSI", _engine.GetLive(Samples.Other).Profile);
+    }
+
+    [Fact]
+    public void Deleting_leaves_other_profiles_alone()
+    {
+        Feed(10, () => Samples.Plugged());
+        _users.Current = Samples.Other;
+        Feed(10, () => Samples.Plugged());
+        var mine = _engine.GetLive().TodayKwh;
+        Assert.Throws<ServiceException>(() => _engine.DeleteRecords(Samples.Other, DeleteRequest.Everything(Samples.User.Sid)));
+        _engine.DeleteRecords(Samples.Other, DeleteRequest.Everything(Samples.Other.Sid));
+        Assert.Equal(0, _engine.GetLive(Samples.Other).TodayKwh);
+        Assert.Equal(mine, _engine.GetLive().TodayKwh, 12);
+    }
+
+    [Fact]
+    public async Task Profile_is_chosen_in_settings()
+    {
+        SettingsViewModel New(Shell shell) => new(new Direct(_engine), new Prefs(), shell, _text, new UpdateChecker(new HttpClient(), "", new Version(1, 0, 0)));
+        Feed(1, () => Samples.Plugged());
+        var shell = new Shell { Start = AdminResult.Declined };
+        var vm = New(shell);
+        await vm.LoadCommand.ExecuteAsync(null);
+        Assert.Equal(["mosta (signed in)", "MSI"], vm.Accounts);
+        Assert.Equal((0, "Usage is counted for mosta."), (vm.AccountIndex, vm.AccountMessage));
+        await vm.ChooseAccountCommand.ExecuteAsync(null);
+        Assert.Equal("", shell.Chosen);   // already theirs
+
+        vm.AccountIndex = 1;
+        await vm.ChooseAccountCommand.ExecuteAsync(null);
+        Assert.Equal(Samples.Other.Sid, shell.Chosen);
+        Assert.Equal((0, _text["Account_Declined"]), (vm.AccountIndex, vm.AccountMessage));
+
+        _engine.ChooseAccount(Samples.User, Samples.Other.Sid, () => true);
+        await vm.LoadCommand.ExecuteAsync(null);
+        Assert.Equal((1, "Usage is counted for MSI until you sign out of Windows."), (vm.AccountIndex, vm.AccountMessage));
+        vm.AccountIndex = 0;   // back to their own, without approval
+        await vm.ChooseAccountCommand.ExecuteAsync(null);
+        Assert.Equal("mosta", _engine.GetLive().Profile);
+    }
+
+    [Fact]
+    public void This_computers_users_are_found()
+    {
+        var sessions = new UserSessions();
+        Assert.All(sessions.All(), a => Assert.False(string.IsNullOrWhiteSpace(a.Name)));
+        // Build servers may run without anyone signed in.
+        if (sessions.Active() is not { } user) return;
+        Assert.StartsWith("S-1-", user.Sid, StringComparison.Ordinal);
+        Assert.True(user.LogonTime > 0);
+        Assert.Contains(sessions.All(), a => a.Id == user.Sid && string.Equals(a.Name, user.Name, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
     public void Bad_delete_requests_are_refused()
     {
-        Assert.True(Validation.IsValid(DeleteRequest.Everything));
-        Assert.False(Validation.IsValid(new DeleteRequest(default, default)));
-        Assert.False(Validation.IsValid(new DeleteRequest(new DateOnly(2026, 12, 2), new DateOnly(2026, 12, 1))));
+        Assert.True(Validation.IsValid(DeleteRequest.Everything("S")));
+        Assert.False(Validation.IsValid(new DeleteRequest("S", default, default)));
+        Assert.False(Validation.IsValid(new DeleteRequest("S", new DateOnly(2026, 12, 2), new DateOnly(2026, 12, 1))));
     }
 
     [Fact]
@@ -550,14 +669,24 @@ public sealed class EngineAndViewModelTests : IDisposable
         private Task<bool> Do(Action<PowerEngine> f) => Get(e => { f(e); return true; });
         public Task<LiveStatus> GetLiveAsync(CancellationToken ct) => Get(e => e.GetLive());
         public Task<DeviceSettings> GetSettingsAsync(CancellationToken ct) => Get(e => e.GetSettings());
-        public Task<UsageReport> GetReportAsync(ReportRequest request, CancellationToken ct) => Get(e => e.GetReport(request));
-        public Task DeleteRecordsAsync(DeleteRequest request, CancellationToken ct) => Do(e => e.DeleteRecords(request));
+        public Task<UsageReport> GetReportAsync(ReportRequest request, CancellationToken ct) => Get(e => e.GetReport(Samples.User, request));
+        public Task DeleteRecordsAsync(DeleteRequest request, CancellationToken ct) => Do(e => e.DeleteRecords(Samples.User, request));
+        public Task<UserAccounts> GetAccountsAsync(CancellationToken ct) => Get(e => e.GetAccounts(Samples.User));
+        public Task ChooseAccountAsync(string profileId, CancellationToken ct) => Do(e => e.ChooseAccount(Samples.User, profileId, () => false));
         public Task SetPriceAsync(Price price, CancellationToken ct) => Do(e => e.SetPrice(price));
         public Task SetProfileAsync(DeviceProfile profile, CancellationToken ct) => Do(e => e.SetProfile(profile));
         public Task ResetProfileAsync(CancellationToken ct) => Do(e => e.ResetProfile());
         public Task StartCalibrationAsync(CancellationToken ct) => Do(e => e.StartCalibration());
         public Task CancelCalibrationAsync(CancellationToken ct) => Do(e => e.CancelCalibration());
         public Task ResetAveragesAsync(CancellationToken ct) => Do(e => e.ResetAverages());
+    }
+
+    private sealed class Users : IUserSessions
+    {
+        public SignedInUser? Current { get; set; } = Samples.User;
+        public SignedInUser? Active() => Current;
+        public SignedInUser? InSession(uint session) => Current;
+        public IReadOnlyList<UserAccount> All() => [Samples.Account, new(Samples.Other.Sid, Samples.Other.Name)];
     }
 
     private sealed class FakeScreen : IDeviceControl
@@ -590,8 +719,10 @@ public sealed class EngineAndViewModelTests : IDisposable
         public string Saved { get; private set; } = "";
         public bool StartsWithWindows { get; set; }
         public Task<bool> SaveReportAsync(string suggestedName, IReportExporter exporter, UsageReport report) { Saved = suggestedName; return Task.FromResult(true); }
-        public CalibrationStart Start { get; init; }
-        public Task<CalibrationStart> StartCalibrationAsync() => Task.FromResult(Start);
+        public AdminResult Start { get; init; }
+        public string Chosen { get; private set; } = "";
+        public Task<AdminResult> ChooseAccountAsync(string profileId) { Chosen = profileId; return Task.FromResult(Start); }
+        public Task<AdminResult> StartCalibrationAsync() => Task.FromResult(Start);
         public Task<bool> ConfirmAsync(string titleKey, string bodyKey, string actionKey) { Asked = titleKey; return Task.FromResult(Answer); }
         public Task<bool> ConfirmDeleteAsync(string bodyKey, params object[] values) => ConfirmAsync(bodyKey, "", "");
         public bool Answer { get; init; } = true;

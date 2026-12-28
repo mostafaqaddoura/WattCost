@@ -17,7 +17,7 @@ public sealed class ExcelReport : IReportExporter
         sheet.RightToLeft = rightToLeft;
 
         sheet.Cell(1, 1).SetValue(text["Report_Title"]).Style.Font.SetBold().Font.SetFontSize(16);
-        sheet.Cell(2, 1).SetValue(report.Device);
+        sheet.Cell(2, 1).SetValue(text.ReportSubject(report));
         sheet.Cell(3, 1).SetValue(text.Format("Report_Period", report.From.ToString("d MMMM yyyy", text.Culture), report.To.ToString("d MMMM yyyy", text.Culture)));
         sheet.Cell(4, 1).SetValue(text["Report_Method"]).Style.Font.SetFontColor(XLColor.FromHtml("#666666"));
 

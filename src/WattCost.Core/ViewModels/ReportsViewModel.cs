@@ -23,7 +23,10 @@ public sealed partial class ReportsViewModel(IPowerService service, IAppShell sh
     [ObservableProperty] public partial string Average { get; private set; } = "";
     [ObservableProperty] public partial string Margin { get; private set; } = "";
     [ObservableProperty] public partial IReadOnlyList<ReportLine> Lines { get; private set; } = [];
-    [ObservableProperty] public partial UsageReport? Report { get; private set; }
+    [ObservableProperty] public partial string Profile { get; private set; } = "";
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(DeleteAllCommand))]
+    public partial UsageReport? Report { get; private set; }
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(ExportPdfCommand), nameof(ExportExcelCommand), nameof(DeleteShownCommand))]
     public partial bool CanExport { get; private set; }
@@ -86,6 +89,7 @@ public sealed partial class ReportsViewModel(IPowerService service, IAppShell sh
         IsEmpty = r.Rows.Count == 0;
         CanExport = !IsEmpty;
         Message = "";
+        Profile = text.Format("Profile_Name", r.Profile.Name);
         Report = r;
         State = LoadState.Ready;
     }
@@ -95,11 +99,13 @@ public sealed partial class ReportsViewModel(IPowerService service, IAppShell sh
     private Task DeleteShownAsync()
     {
         string Day(DateOnly d) => d.ToString("d MMMM yyyy", text.Culture);
-        return _report is { } r ? DeleteAsync(new DeleteRequest(r.From, r.To), "Delete_ShownBody", Day(r.From), Day(r.To)) : Task.CompletedTask;
+        return _report is { } r ? DeleteAsync(new DeleteRequest(r.Profile.Id, r.From, r.To), "Delete_ShownBody", Day(r.From), Day(r.To), r.Profile.Name) : Task.CompletedTask;
     }
 
-    [RelayCommand]
-    private Task DeleteAllAsync() => DeleteAsync(DeleteRequest.Everything, "Delete_AllBody");
+    private bool CanDeleteAll => Report is not null;
+
+    [RelayCommand(CanExecute = nameof(CanDeleteAll))]
+    private Task DeleteAllAsync() => _report is { Profile: var p } ? DeleteAsync(DeleteRequest.Everything(p.Id), "Delete_AllBody", p.Name) : Task.CompletedTask;
 
     private async Task DeleteAsync(DeleteRequest request, string bodyKey, params object[] values)
     {

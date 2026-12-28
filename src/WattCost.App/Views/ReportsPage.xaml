@@ -44,7 +44,10 @@
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <TextBlock x:Uid="Reports_Title" Style="{StaticResource PageTitle}" />
+        <StackPanel>
+          <TextBlock x:Uid="Reports_Title" Style="{StaticResource PageTitle}" />
+          <TextBlock Text="{x:Bind Vm.Profile, Mode=OneWay}" Style="{StaticResource MutedText}" TextTrimming="CharacterEllipsis" AutomationProperties.AutomationId="ReportProfile" />
+        </StackPanel>
         <DropDownButton x:Uid="Reports_Delete" Grid.Column="1" AutomationProperties.AutomationId="DeleteRecords">
           <DropDownButton.Flyout>
             <MenuFlyout Placement="Bottom">

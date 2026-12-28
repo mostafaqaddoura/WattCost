@@ -36,6 +36,9 @@ public static class TextFormat
 
     public static string Format(this IText text, string key, params object[] values) => string.Format(text.Culture, text[key], values);
 
+    /// <summary>What a saved report is about: the device, and whose usage it is.</summary>
+    public static string ReportSubject(this IText text, UsageReport report) => $"{report.Device} | {text.Format("Profile_Name", report.Profile.Name)}";
+
     public static string RowLabel(this IText text, DateTime start, ReportGrouping grouping) => start.ToString(grouping switch
     {
         ReportGrouping.Hour => text.Culture.TextInfo.IsRightToLeft ? "ddd d MMM yyyy، HH:mm" : "ddd d MMM yyyy, HH:mm",

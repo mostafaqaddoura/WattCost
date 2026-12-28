@@ -13,7 +13,7 @@ using WattCost.Core.Storage;
 namespace WattCost.Service;
 
 /// <summary>Answers the app over a named pipe. Only people signed in at this computer may connect, never the network.</summary>
-internal sealed partial class PipeServer(PowerEngine engine, ILogger<PipeServer> log) : BackgroundService
+internal sealed partial class PipeServer(PowerEngine engine, IUserSessions sessions, ILogger<PipeServer> log) : BackgroundService
 {
     private const int Instances = 4;
     private static readonly TimeSpan ConnectionLimit = TimeSpan.FromSeconds(10);
@@ -54,7 +54,7 @@ internal sealed partial class PipeServer(PowerEngine engine, ILogger<PipeServer>
         try
         {
             var request = line is null ? null : JsonSerializer.Deserialize<PipeRequest>(line, PipeProtocol.Json);
-            response = request is null ? new PipeResponse(false, "BadRequest", null) : Handle(request, () => IsAdministrator(pipe));
+            response = request is null ? new PipeResponse(false, "BadRequest", null) : Handle(request, () => User(pipe), () => IsAdministrator(pipe));
         }
         catch (JsonException) { response = new PipeResponse(false, "BadRequest", null); }
         catch (ServiceException e) { response = new PipeResponse(false, e.Message, null); }
@@ -69,14 +69,17 @@ internal sealed partial class PipeServer(PowerEngine engine, ILogger<PipeServer>
         _ = await pipe.ReadAsync(new byte[1], ct).ConfigureAwait(false);
     }
 
-    private PipeResponse Handle(PipeRequest request, Func<bool> isAdministrator)
+    private PipeResponse Handle(PipeRequest request, Func<SignedInUser> user, Func<bool> isAdministrator)
     {
         switch (request.Command)
         {
-            case PipeCommand.Live: return Ok(engine.GetLive());
+            case PipeCommand.Live: return Ok(engine.GetLive(user()));
             case PipeCommand.Settings: return Ok(engine.GetSettings());
-            case PipeCommand.Report: return Ok(engine.GetReport(Body<ReportRequest>(request, Validation.IsValid)));
-            case PipeCommand.DeleteRecords: engine.DeleteRecords(Body<DeleteRequest>(request, Validation.IsValid)); break;
+            case PipeCommand.Report: return Ok(engine.GetReport(user(), Body<ReportRequest>(request, Validation.IsValid)));
+            case PipeCommand.Accounts: return Ok(engine.GetAccounts(user()));
+            // Another user's usage is private, so Windows must have asked for approval first.
+            case PipeCommand.ChooseAccount: engine.ChooseAccount(user(), Body<ChooseRequest>(request, r => r.ProfileId.Length > 0).ProfileId, isAdministrator); break;
+            case PipeCommand.DeleteRecords: engine.DeleteRecords(user(), Body<DeleteRequest>(request, Validation.IsValid)); break;
             case PipeCommand.SetPrice: engine.SetPrice(Body<Price>(request, Validation.IsValid)); break;
             case PipeCommand.SetProfile: engine.SetProfile(Body<DeviceProfile>(request, Validation.IsValid)); break;
             case PipeCommand.ResetProfile: engine.ResetProfile(); break;
@@ -91,6 +94,10 @@ internal sealed partial class PipeServer(PowerEngine engine, ILogger<PipeServer>
         }
         return new PipeResponse(true, null, null);
     }
+
+    // The person signed in where the request comes from, also when an administrator approved it with their own account.
+    private SignedInUser User(NamedPipeServerStream pipe) =>
+        GetNamedPipeClientSessionId(pipe.SafePipeHandle, out var session) && sessions.InSession(session) is { } user ? user : throw new ServiceException("NoUser");
 
     private static bool IsAdministrator(NamedPipeServerStream pipe)
     {
@@ -110,6 +117,10 @@ internal sealed partial class PipeServer(PowerEngine engine, ILogger<PipeServer>
     }
 
     private const uint TokenQueryAndDuplicate = 0x8 | 0x2;
+
+    [LibraryImport("kernel32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool GetNamedPipeClientSessionId(Microsoft.Win32.SafeHandles.SafePipeHandle pipe, out uint session);
 
     [LibraryImport("advapi32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]

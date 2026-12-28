@@ -11,10 +11,15 @@ public sealed partial class SettingsViewModel(IPowerService service, IPreference
     private static readonly string[] Languages = ["", "en-US", "ar"];
     private static readonly string[] Themes = ["Default", "Light", "Dark"];
     private bool _loading;
+    private UserAccounts? _accounts;
 
     [ObservableProperty] public partial double PricePerKwh { get; set; } = double.NaN;
     [ObservableProperty] public partial string Currency { get; set; } = "";
     [ObservableProperty] public partial string PriceMessage { get; private set; } = "";
+    /// <summary>The names to choose from, the signed-in user first.</summary>
+    [ObservableProperty] public partial IReadOnlyList<string> Accounts { get; private set; } = [];
+    [ObservableProperty] public partial int AccountIndex { get; set; } = -1;
+    [ObservableProperty] public partial string AccountMessage { get; private set; } = "";
     [ObservableProperty] public partial int LanguageIndex { get; set; }
     [ObservableProperty] public partial int ThemeIndex { get; set; }
     [ObservableProperty] public partial bool ShowWidget { get; set; }
@@ -48,8 +53,36 @@ public sealed partial class SettingsViewModel(IPowerService service, IPreference
         try
         {
             if ((await service.GetSettingsAsync(ct)).Price is { } price) (PricePerKwh, Currency) = ((double)price.PerKwh, price.Currency);
+            await LoadAccountsAsync(ct);
         }
         catch (ServiceException) { PriceMessage = text["Status_NoService"]; }
+    }
+
+    private async Task LoadAccountsAsync(CancellationToken ct)
+    {
+        var a = _accounts = await service.GetAccountsAsync(ct);
+        var names = a.All.Select(x => x.Id == a.SignedIn ? text.Format("Account_SignedIn", x.Name) : x.Name).ToList();
+        // Replacing the list would clear what the user has just picked in it.
+        if (!names.SequenceEqual(Accounts)) Accounts = names;
+        AccountIndex = a.All.ToList().FindIndex(x => x.Id == a.Chosen);
+        AccountMessage = AccountIndex < 0 ? "" : text.Format(a.Chosen == a.SignedIn ? "Account_Own" : "Account_Other", a.All[AccountIndex].Name);
+    }
+
+    [RelayCommand]
+    private async Task ChooseAccountAsync(CancellationToken ct)
+    {
+        if (_accounts is not { } a || AccountIndex < 0 || AccountIndex >= a.All.Count) return;
+        var id = a.All[AccountIndex].Id;
+        if (id == a.Chosen) return;
+        try
+        {
+            var result = AdminResult.Done;
+            if (id == a.SignedIn) await service.ChooseAccountAsync(id, ct);
+            else result = await shell.ChooseAccountAsync(id);
+            await LoadAccountsAsync(ct);
+            if (result != AdminResult.Done) AccountMessage = text[result == AdminResult.Declined ? "Account_Declined" : "Account_Failed"];
+        }
+        catch (ServiceException) { AccountMessage = text["Status_NoService"]; }
     }
 
     [RelayCommand]

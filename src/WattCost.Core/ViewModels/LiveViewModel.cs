@@ -33,6 +33,7 @@ public sealed partial class LiveViewModel(IPowerService service, IText text) : O
     [ObservableProperty] public partial string AveragesSince { get; private set; } = "";
     /// <summary>The last answer from the service, for what isn't shown here.</summary>
     [ObservableProperty] public partial LiveStatus? Latest { get; private set; }
+    [ObservableProperty] public partial string Profile { get; private set; } = "";
     [ObservableProperty] public partial string TodayCost { get; private set; } = "";
     [ObservableProperty] public partial string TodayEnergy { get; private set; } = "";
     [ObservableProperty] public partial string MonthCost { get; private set; } = "";
@@ -92,6 +93,7 @@ public sealed partial class LiveViewModel(IPowerService service, IText text) : O
         Calibration = s.Calibration;
         AverageWatts = text.Watts(s.Counting ? s.Averages.WallWatts : s.Averages.OnBatteryWatts);
         AveragesSince = text.Format("Averages_Since", SinceText(s.Averages.Since.ToLocalTime()));
+        Profile = text.Format("Profile_Name", s.Profile);
         Latest = s;
     }
 

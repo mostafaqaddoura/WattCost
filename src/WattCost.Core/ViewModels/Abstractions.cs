@@ -28,7 +28,8 @@ public interface IPreferences
     void Save(AppPreferences preferences);
 }
 
-public enum CalibrationStart { Started, Declined, Failed }
+/// <summary>The result of something that Windows asks administrator approval for.</summary>
+public enum AdminResult { Done, Declined, Failed }
 
 /// <summary>Things only the user interface can do.</summary>
 public interface IAppShell
@@ -39,7 +40,9 @@ public interface IAppShell
     /// <summary>Asks before something is deleted for good. Cancel is the button that Enter presses.</summary>
     Task<bool> ConfirmDeleteAsync(string bodyKey, params object[] values);
     /// <summary>Windows asks for administrator approval first, because calibration controls the screen.</summary>
-    Task<CalibrationStart> StartCalibrationAsync();
+    Task<AdminResult> StartCalibrationAsync();
+    /// <summary>Windows asks for administrator approval first, because it shows another user's usage.</summary>
+    Task<AdminResult> ChooseAccountAsync(string profileId);
     bool StartsWithWindows { get; set; }
     void ApplyTheme(string theme);
     void ApplyWidget();

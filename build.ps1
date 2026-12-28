@@ -1,5 +1,5 @@
 # Tests, publishes, and with -Installer also builds the setup program (needs Inno Setup 6).
-param([string]$Version = '1.1.0', [switch]$Installer)
+param([string]$Version = '1.2.0', [switch]$Installer)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 

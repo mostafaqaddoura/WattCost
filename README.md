@@ -28,6 +28,7 @@ It is useful in other places and situations too:
 - Power of each part, with averages, marked as measured or estimated
 - Reports by hour, day and month, saved as PDF or Excel, and a button to delete old records
 - Your own price per kWh, with any currency sign. Changing the sign never changes or converts the numbers
+- A separate profile for every Windows user, so nobody's usage is added to someone else's
 - Alerts for a daily cost, a power in watts, and sensor problems
 - A guided calibration for laptops, which measures what has no sensor of its own
 - Counts while plugged in and stops on battery
@@ -97,9 +98,17 @@ and graphics sensors only show how it is split.
 In a demanding game the battery can help the charger. That part is subtracted, because it is counted when it is charged again.
 Time spent asleep is not counted, because sensors can't be read then.
 
+### Profiles
+
+Usage counts for the Windows user at the screen, also when another user is still signed in behind them. While the
+sign-in screen waits, it counts for the last one. If you use the device through someone else's user, choose your own
+profile in **Price and settings**: it is shown and counted until that user signs out. The price, the calibration and the
+values on **My device** belong to the device, so they are shared.
+
 ## Privacy
 
-Usage stays on the device, in `C:\ProgramData\WattCost`. Two requests go out: the laptop's brand or screen size to
+Usage stays on the device, in `C:\ProgramData\WattCost`. The service shows each Windows user only their own usage.
+Seeing another profile needs administrator approval. Two requests go out: the laptop's brand or screen size to
 data.energystar.gov, and a version check to GitHub.
 
 ## Install

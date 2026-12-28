@@ -57,7 +57,7 @@ public sealed class PdfReport : IReportExporter
     private static void Heading(IContainer x, UsageReport r, IText text) => x.Column(c =>
     {
         c.Item().Text(text["Report_Title"]).FontSize(20).SemiBold();
-        c.Item().Text(r.Device).FontSize(11);
+        c.Item().Text(text.ReportSubject(r)).FontSize(11);
         c.Item().Text(text.Format("Report_Period", Day(r.From, text), Day(r.To, text))).FontColor(Muted);
     });
 

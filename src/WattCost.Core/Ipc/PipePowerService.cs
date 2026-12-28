@@ -16,6 +16,8 @@ public sealed class PipePowerService : IPowerService
     public Task<LiveStatus> GetLiveAsync(CancellationToken ct) => SendAsync<LiveStatus>(PipeCommand.Live, null, ct);
     public Task<DeviceSettings> GetSettingsAsync(CancellationToken ct) => SendAsync<DeviceSettings>(PipeCommand.Settings, null, ct);
     public Task<UsageReport> GetReportAsync(ReportRequest request, CancellationToken ct) => SendAsync<UsageReport>(PipeCommand.Report, request, ct);
+    public Task<UserAccounts> GetAccountsAsync(CancellationToken ct) => SendAsync<UserAccounts>(PipeCommand.Accounts, null, ct);
+    public Task ChooseAccountAsync(string profileId, CancellationToken ct) => SendAsync<object>(PipeCommand.ChooseAccount, new ChooseRequest(profileId), ct);
     public Task DeleteRecordsAsync(DeleteRequest request, CancellationToken ct) => SendAsync<object>(PipeCommand.DeleteRecords, request, ct);
     public Task SetPriceAsync(Price price, CancellationToken ct) => SendAsync<object>(PipeCommand.SetPrice, price, ct);
     public Task SetProfileAsync(DeviceProfile profile, CancellationToken ct) => SendAsync<object>(PipeCommand.SetProfile, profile, ct);

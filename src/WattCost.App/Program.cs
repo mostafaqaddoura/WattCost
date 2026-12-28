@@ -12,11 +12,15 @@ public static class Program
     /// <summary>Starts a calibration and ends. Run as administrator, which the service requires for it.</summary>
     public const string CalibrateArgument = "--calibrate";
 
+    /// <summary>Followed by the identifier of the user whose usage to show. Run as administrator, like the one above.</summary>
+    public const string ChooseAccountArgument = "--choose-profile";
+
     [STAThread]
     public static int Main(string[] args)
     {
         ArgumentNullException.ThrowIfNull(args);
-        if (args is [CalibrateArgument]) return StartCalibration();
+        if (args is [CalibrateArgument]) return Ask(s => s.StartCalibrationAsync(CancellationToken.None));
+        if (args is [ChooseAccountArgument, var profile]) return Ask(s => s.ChooseAccountAsync(profile, CancellationToken.None));
         WinRT.ComWrappersSupport.InitializeComWrappers();
 
         // A second start only brings the first one forward.
@@ -37,10 +41,10 @@ public static class Program
         return 0;
     }
 
-    private static int StartCalibration()
+    private static int Ask(Func<PipePowerService, Task> request)
     {
         // Nothing else runs in this process, so waiting here blocks nobody.
-        try { new PipePowerService().StartCalibrationAsync(CancellationToken.None).GetAwaiter().GetResult(); return 0; }
+        try { request(new PipePowerService()).GetAwaiter().GetResult(); return 0; }
         catch (ServiceException) { return 1; }
     }
 }

@@ -78,6 +78,16 @@
   <data name="Field_Currency.Header" xml:space="preserve"><value>العملة</value></data>
   <data name="Field_Currency.PlaceholderText" xml:space="preserve"><value>جنيه، $، €</value></data>
   <data name="Price_Save.Content" xml:space="preserve"><value>حفظ السعر</value></data>
+  <data name="Settings_Profile.Text" xml:space="preserve"><value>الملف الشخصي</value></data>
+  <data name="Settings_ProfileBody.Text" xml:space="preserve"><value>لكل مستخدم في Windows استهلاكه وتكلفته، ويُحسب الاستهلاك للمستخدم الذي سجّل الدخول. إذا كنت تستخدم الجهاز من حساب مستخدم آخر، فاختر ملفك الشخصي هنا. السعر والقيم في صفحة "جهازي" مشتركة بين الجميع.</value></data>
+  <data name="Field_Profile.Header" xml:space="preserve"><value>العرض والحساب لـ</value></data>
+  <data name="Profile_Use.Content" xml:space="preserve"><value>استخدام هذا الملف</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>الملف الشخصي: {0}</value></data>
+  <data name="Account_SignedIn" xml:space="preserve"><value>المستخدم الحالي: {0}</value></data>
+  <data name="Account_Own" xml:space="preserve"><value>يُحسب الاستهلاك لـ {0}.</value></data>
+  <data name="Account_Other" xml:space="preserve"><value>يُحسب الاستهلاك لـ {0} حتى تسجّل الخروج من Windows.</value></data>
+  <data name="Account_Declined" xml:space="preserve"><value>لم يتغير الملف الشخصي لأن Windows لم يحصل على موافقة المسؤول.</value></data>
+  <data name="Account_Failed" xml:space="preserve"><value>تعذر تغيير الملف الشخصي. حاول مرة أخرى بعد قليل.</value></data>
   <data name="Settings_App.Text" xml:space="preserve"><value>التطبيق</value></data>
   <data name="Field_Language.Header" xml:space="preserve"><value>اللغة</value></data>
   <data name="Language_System.Content" xml:space="preserve"><value>مثل ويندوز</value></data>
@@ -164,8 +174,8 @@
   <data name="Delete_Shown.Text" xml:space="preserve"><value>الفترة المعروضة</value></data>
   <data name="Delete_All.Text" xml:space="preserve"><value>كل السجلات</value></data>
   <data name="Delete_Title" xml:space="preserve"><value>حذف السجلات؟</value></data>
-  <data name="Delete_ShownBody" xml:space="preserve"><value>سيُحذف الاستهلاك والتكلفة من {0} إلى {1}. يبقى السعر والمعايرة والإعدادات كما هي. لا يمكن التراجع عن الحذف، لذا احفظ تقريرًا أولًا إذا أردت الاحتفاظ بنسخة.</value></data>
-  <data name="Delete_AllBody" xml:space="preserve"><value>سيُحذف كل الاستهلاك والتكلفة المسجلة، بما فيها بيانات اليوم. يبقى السعر والمعايرة والإعدادات كما هي. لا يمكن التراجع عن الحذف، لذا احفظ تقريرًا أولًا إذا أردت الاحتفاظ بنسخة.</value></data>
+  <data name="Delete_ShownBody" xml:space="preserve"><value>سيُحذف استهلاك الملف الشخصي {2} وتكلفته من {0} إلى {1}. يبقى السعر والمعايرة والإعدادات كما هي. لا يمكن التراجع عن الحذف، لذا احفظ تقريرًا أولًا إذا أردت الاحتفاظ بنسخة.</value></data>
+  <data name="Delete_AllBody" xml:space="preserve"><value>سيُحذف كل الاستهلاك والتكلفة المسجلة في الملف الشخصي {0}، بما فيها بيانات اليوم. يبقى السعر والمعايرة والإعدادات كما هي. لا يمكن التراجع عن الحذف، لذا احفظ تقريرًا أولًا إذا أردت الاحتفاظ بنسخة.</value></data>
   <data name="Delete_Action" xml:space="preserve"><value>حذف</value></data>
   <data name="Delete_Done" xml:space="preserve"><value>تم حذف السجلات.</value></data>
   <data name="Delete_Failed" xml:space="preserve"><value>تعذر حذف السجلات. حاول مرة أخرى بعد قليل.</value></data>
