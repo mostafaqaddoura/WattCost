@@ -19,6 +19,9 @@ public sealed partial class SettingsPage : Page
     }
 
     internal SettingsViewModel Vm => App.Current.Settings;
+    internal UpdateViewModel Updates => App.Current.Updates;
+
+    internal Visibility Show(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
 
     internal Visibility ShowPage(Uri? page) => page is null ? Visibility.Collapsed : Visibility.Visible;
 

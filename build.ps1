@@ -1,5 +1,6 @@
 # Tests, publishes, and with -Installer also builds the setup program (needs Inno Setup 6).
-param([string]$Version = '1.2.0', [switch]$Installer)
+# -Previous is a folder with the WattCost-*-files.json of earlier releases. With it, a small update for them is built too.
+param([string]$Version = '1.2.1', [switch]$Installer, [string]$Previous)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
@@ -23,4 +24,5 @@ if ($Installer) {
     if (-not (Test-Path $driver)) { Invoke-WebRequest 'https://github.com/namazso/PawnIO.Setup/releases/download/2.2.0/PawnIO_setup.exe' -OutFile $driver -UseBasicParsing }
     if ((Get-FileHash $driver -Algorithm SHA256).Hash -ne $hash) { throw 'PawnIO_setup.exe is not the expected file.' }
     Invoke-Checked { & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$Version" installer/WattCost.iss }
+    ./installer/update.ps1 -Version $Version -Previous $Previous
 }

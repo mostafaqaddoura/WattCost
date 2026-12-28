@@ -27,19 +27,10 @@ public sealed partial class SettingsViewModel(IPowerService service, IPreference
     [ObservableProperty] public partial bool StartWithWindows { get; set; }
     [ObservableProperty] public partial bool NeedsRestart { get; private set; }
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasUpdate), nameof(UpdateText))]
-    public partial AvailableUpdate? Update { get; private set; }
-
     public string Developer => text.Format("About_Developer", ProjectInfo.Developer);
     public string VersionText => text.Format("About_Version", updates.Current.ToString(3));
     /// <summary>Null until the project has a page.</summary>
     public Uri? ProjectPage => updates.Page;
-
-    public bool HasUpdate => Update is not null;
-    public string UpdateText => Update is { } u ? text.Format("Update_Text", u.Version.ToString()) : "";
-
-    public async Task CheckForUpdateAsync(CancellationToken ct) => Update = await updates.CheckAsync(ct);
 
     [RelayCommand]
     private async Task LoadAsync(CancellationToken ct)
