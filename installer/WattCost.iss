@@ -1,6 +1,7 @@
-; Built by the release workflow: iscc /DAppVersion=1.2.3 installer\WattCost.iss
+; Built by build.ps1. With /DChangedFiles=<list> it becomes the small update, which holds only the files in that list.
+; The app downloads it with "Update now", after checking that every other file is already there.
 #ifndef AppVersion
-  #define AppVersion "1.2.0"
+  #define AppVersion "1.3.0"
 #endif
 
 [Setup]
@@ -17,7 +18,11 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
 OutputDir=..\artifacts\installer
+#ifdef ChangedFiles
+OutputBaseFilename=WattCost-{#AppVersion}-update
+#else
 OutputBaseFilename=WattCost-{#AppVersion}-setup
+#endif
 SetupIconFile=..\src\WattCost.App\Assets\WattCost.ico
 UninstallDisplayIcon={app}\app\WattCost.exe
 UninstallDisplayName=WattCost
@@ -38,21 +43,29 @@ en.Driver=Installing the PawnIO sensor driver...
 ar.Driver=جارٍ تثبيت تعريف الحساسات PawnIO...
 en.Service=Starting the measuring service...
 ar.Service=جارٍ تشغيل خدمة القياس...
+en.OnlyFromApp=This file is only for the Update now button in WattCost. To install WattCost yourself, download the setup file.
+ar.OnlyFromApp=هذا الملف مخصص لزر "تحديث الآن" في WattCost فقط. لتثبيت WattCost بنفسك، نزّل ملف setup.
 en.KeepData=Keep your recorded electricity use? Choose No to delete it permanently.
 ar.KeepData=هل تريد الاحتفاظ بسجل استهلاك الكهرباء؟ اختر "لا" لحذفه نهائيًا.
 
 [Files]
-Source: "..\artifacts\publish\app\*"; DestDir: "{app}\app"; Flags: recursesubdirs ignoreversion
-Source: "..\artifacts\publish\service\*"; DestDir: "{app}\service"; Flags: recursesubdirs ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"
 Source: "..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"
+#ifdef ChangedFiles
+#include ChangedFiles
+#else
+Source: "..\artifacts\publish\app\*"; DestDir: "{app}\app"; Flags: recursesubdirs ignoreversion
+Source: "..\artifacts\publish\service\*"; DestDir: "{app}\service"; Flags: recursesubdirs ignoreversion
 Source: "..\artifacts\PawnIO_setup.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: NeedsDriver
+#endif
 
 [Icons]
 Name: "{autoprograms}\WattCost"; Filename: "{app}\app\WattCost.exe"
 
 [Run]
+#ifndef ChangedFiles
 Filename: "{tmp}\PawnIO_setup.exe"; Parameters: "-install -silent"; StatusMsg: "{cm:Driver}"; Check: NeedsDriver
+#endif
 Filename: "{sys}\sc.exe"; Parameters: "create WattCost binPath= ""\""{app}\service\WattCost.Service.exe\"""" start= auto DisplayName= ""WattCost"""; Flags: runhidden; Check: not ServiceExists
 Filename: "{sys}\sc.exe"; Parameters: "description WattCost ""Measures this device's power use and electricity cost."""; Flags: runhidden
 Filename: "{sys}\sc.exe"; Parameters: "failure WattCost reset= 86400 actions= restart/5000/restart/30000/restart/60000"; Flags: runhidden
@@ -60,6 +73,8 @@ Filename: "{sys}\sc.exe"; Parameters: "failure WattCost reset= 86400 actions= re
 Filename: "{sys}\sc.exe"; Parameters: "sdset WattCost D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)"; Flags: runhidden
 Filename: "{sys}\sc.exe"; Parameters: "start WattCost"; StatusMsg: "{cm:Service}"; Flags: runhidden; BeforeInstall: WaitForFiles
 Filename: "{app}\app\WattCost.exe"; Description: "{cm:LaunchProgram,WattCost}"; Flags: postinstall nowait runasoriginaluser skipifsilent
+; After "Update now", the app opens again by itself.
+Filename: "{app}\app\WattCost.exe"; Flags: nowait runasoriginaluser; Check: FromApp
 
 [UninstallRun]
 Filename: "{sys}\taskkill.exe"; Parameters: "/im WattCost.exe"; Flags: runhidden; RunOnceId: "CloseApp"
@@ -79,6 +94,33 @@ Type: filesandordirs; Name: "{localappdata}\WattCost"
 function NeedsDriver: Boolean;
 begin
   Result := not RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\PawnIO');
+end;
+
+function FromApp: Boolean;
+begin
+  Result := ExpandConstant('{param:FROMAPP|0}') = '1';
+end;
+
+#ifdef ChangedFiles
+function InitializeSetup: Boolean;
+begin
+  Result := FromApp;
+  if not Result then
+    SuppressibleMsgBox(CustomMessage('OnlyFromApp'), mbInformation, MB_OK, IDOK);
+end;
+#endif
+
+function GetCurrentProcessId: Cardinal; external 'GetCurrentProcessId@kernel32.dll stdcall';
+function ProcessIdToSessionId(Process: Cardinal; var Session: Cardinal): Boolean; external 'ProcessIdToSessionId@kernel32.dll stdcall';
+
+{ Setup can only ask apps of its own user to close. The app of another signed-in user would keep its files locked. }
+procedure CloseForOtherUsers;
+var
+  Session: Cardinal;
+  Code: Integer;
+begin
+  if ProcessIdToSessionId(GetCurrentProcessId, Session) then
+    Exec(ExpandConstant('{sys}\taskkill.exe'), Format('/f /im WattCost.exe /fi "SESSION ne %d"', [Session]), '', SW_HIDE, ewWaitUntilTerminated, Code);
 end;
 
 { Waits until antivirus programs have checked the new files. A failed first start would repair itself, but only seconds later. }
@@ -104,6 +146,7 @@ function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Code: Integer;
 begin
+  CloseForOtherUsers;
   if ServiceExists then
     Exec(ExpandConstant('{sys}\net.exe'), 'stop WattCost', '', SW_HIDE, ewWaitUntilTerminated, Code);
   Result := '';

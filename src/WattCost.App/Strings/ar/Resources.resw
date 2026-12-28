@@ -113,8 +113,19 @@
   <data name="About_Version" xml:space="preserve"><value>الإصدار {0}</value></data>
   <data name="About_Source.Content" xml:space="preserve"><value>الشيفرة المصدرية على GitHub</value></data>
   <data name="Update_Available.Title" xml:space="preserve"><value>يتوفر تحديث</value></data>
-  <data name="Update_Open.Content" xml:space="preserve"><value>عرض الإصدار</value></data>
-  <data name="Update_Text" xml:space="preserve"><value>الإصدار {0} جاهز للتنزيل.</value></data>
+  <data name="Update_Open.Content" xml:space="preserve"><value>ما الجديد</value></data>
+  <data name="Update_Text" xml:space="preserve"><value>الإصدار {0} جاهز. حجم التنزيل: {1} ميجابايت.</value></data>
+  <data name="Update_Now.Content" xml:space="preserve"><value>تحديث الآن</value></data>
+  <data name="Update_Cancel.Content" xml:space="preserve"><value>إلغاء التنزيل</value></data>
+  <data name="Update_Check.Content" xml:space="preserve"><value>البحث عن تحديثات</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>جارٍ البحث عن تحديثات...</value></data>
+  <data name="Update_Latest" xml:space="preserve"><value>لديك أحدث إصدار.</value></data>
+  <data name="Update_Offline" xml:space="preserve"><value>تعذر البحث عن تحديثات. تحقق من اتصال الإنترنت وحاول مرة أخرى.</value></data>
+  <data name="Update_Manual" xml:space="preserve"><value>الإصدار {0} جاهز. نزّله من صفحته.</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>جارٍ التنزيل: {0}%</value></data>
+  <data name="Update_Installing" xml:space="preserve"><value>جارٍ التثبيت. سيطلب Windows موافقتك، ثم يُغلق WattCost ويُفتح من جديد.</value></data>
+  <data name="Update_NotInstalled" xml:space="preserve"><value>لم يُثبَّت التحديث. يمكنك المحاولة مرة أخرى في أي وقت.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>تعذر تنزيل التحديث. تحقق من اتصال الإنترنت وحاول مرة أخرى.</value></data>
   <data name="Unit_Kwh" xml:space="preserve"><value>ك.و.س</value></data>
   <data name="Unit_Watt" xml:space="preserve"><value>واط</value></data>
   <data name="Value_None" xml:space="preserve"><value>–</value></data>

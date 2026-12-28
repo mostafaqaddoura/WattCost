@@ -21,10 +21,11 @@
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
-          <InfoBar x:Uid="Update_Available" IsOpen="{x:Bind Settings.HasUpdate, Mode=OneWay}" Message="{x:Bind Settings.UpdateText, Mode=OneWay}" IsClosable="True">
+          <InfoBar x:Uid="Update_Available" IsOpen="{x:Bind Updates.HasUpdate, Mode=OneWay}" Message="{x:Bind Updates.Message, Mode=OneWay}" IsClosable="True">
             <InfoBar.ActionButton>
-              <HyperlinkButton x:Uid="Update_Open" NavigateUri="{x:Bind Settings.Update.Page, Mode=OneWay}" />
+              <Button x:Uid="Update_Now" Command="{x:Bind Updates.InstallCommand}" AutomationProperties.AutomationId="UpdateNow" />
             </InfoBar.ActionButton>
+            <HyperlinkButton x:Uid="Update_Open" NavigateUri="{x:Bind Updates.NewsPage, Mode=OneWay}" Margin="-12,0,0,8" />
           </InfoBar>
           <InfoBar x:Uid="PriceMissing" IsOpen="{x:Bind Vm.NeedsPrice, Mode=OneWay}" IsClosable="False" Severity="Informational">
             <InfoBar.ActionButton>

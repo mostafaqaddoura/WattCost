@@ -49,6 +49,14 @@
         <TextBlock Text="{x:Bind Vm.VersionText}" Style="{StaticResource MutedText}" />
         <TextBlock Text="{x:Bind core:ProjectInfo.Copyright}" Style="{StaticResource MutedText}" />
       </StackPanel>
+      <TextBlock Text="{x:Bind Updates.Message, Mode=OneWay}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" AutomationProperties.AutomationId="UpdateMessage" />
+      <ProgressBar Value="{x:Bind Updates.Progress, Mode=OneWay}" MaxWidth="400" HorizontalAlignment="Left" MinWidth="300" Visibility="{x:Bind Show(Updates.IsDownloading), Mode=OneWay}" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button x:Uid="Update_Now" Command="{x:Bind Updates.InstallCommand}" Style="{StaticResource AccentButtonStyle}" Visibility="{x:Bind Show(Updates.HasUpdate), Mode=OneWay}" AutomationProperties.AutomationId="UpdateNowSettings" />
+        <Button x:Uid="Update_Check" Command="{x:Bind Updates.CheckCommand}" AutomationProperties.AutomationId="CheckUpdate" />
+        <HyperlinkButton x:Uid="Update_Open" NavigateUri="{x:Bind Updates.NewsPage, Mode=OneWay}" Visibility="{x:Bind Show(Updates.HasUpdate), Mode=OneWay}" />
+        <Button x:Uid="Update_Cancel" Command="{x:Bind Updates.InstallCancelCommand}" Visibility="{x:Bind Show(Updates.IsDownloading), Mode=OneWay}" AutomationProperties.AutomationId="UpdateCancel" />
+      </StackPanel>
       <HyperlinkButton x:Uid="About_Source" NavigateUri="{x:Bind Vm.ProjectPage}" Visibility="{x:Bind ShowPage(Vm.ProjectPage)}" AutomationProperties.AutomationId="SourceLink" />
     </StackPanel>
   </ScrollViewer>

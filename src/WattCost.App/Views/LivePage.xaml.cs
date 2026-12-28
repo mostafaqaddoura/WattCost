@@ -15,7 +15,7 @@ public sealed partial class LivePage : Page
     }
 
     internal LiveViewModel Vm => App.Current.Live;
-    internal SettingsViewModel Settings => App.Current.Settings;
+    internal UpdateViewModel Updates => App.Current.Updates;
 
     internal bool IsLoading(LoadState s) => s == LoadState.Loading;
     internal static bool IsError(LoadState s) => s == LoadState.Error;

@@ -21,7 +21,7 @@ using WattCost.Core.ViewModels;
 namespace WattCost.App;
 
 /// <summary>Creates everything once and owns the windows and the tray icon. Closing the windows leaves the app beside the clock until the user exits it.</summary>
-public sealed partial class App : Application, IAppShell, IDisposable
+public sealed partial class App : Application, IAppShell, IUpdateInstaller, IDisposable
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string RunName = "WattCost";
@@ -54,8 +54,10 @@ public sealed partial class App : Application, IAppShell, IDisposable
         Reports = new ReportsViewModel(_service, this, _text, TimeProvider.System);
         Device = new DeviceViewModel(_service, new EnergyStarClient(_http), _preferences, this, _text);
         Alerts = new AlertsViewModel(_preferences, new AlertStore(), _text, TimeProvider.System);
-        Settings = new SettingsViewModel(_service, _preferences, this, _text,
-            new UpdateChecker(_http, Repository(), typeof(App).Assembly.GetName().Version ?? new Version(0, 0, 0)));
+        var version = typeof(App).Assembly.GetName().Version ?? new Version(0, 0, 0);
+        var checker = new UpdateChecker(_http, Repository(), new Version(version.Major, version.Minor, version.Build));
+        Settings = new SettingsViewModel(_service, _preferences, this, _text, checker);
+        Updates = new UpdateViewModel(checker, new UpdatePackage(_http, Repository(), Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..")), UpdateFolder), this, _text, TimeProvider.System);
     }
 
     public static new App Current => (App)Application.Current;
@@ -66,6 +68,9 @@ public sealed partial class App : Application, IAppShell, IDisposable
     internal DeviceViewModel Device { get; }
     internal AlertsViewModel Alerts { get; }
     internal SettingsViewModel Settings { get; }
+    internal UpdateViewModel Updates { get; }
+
+    private static string UpdateFolder { get; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WattCost", "update");
     internal Preferences UserPreferences => _preferences;
 
     private static string Repository() => typeof(App).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
@@ -105,7 +110,7 @@ public sealed partial class App : Application, IAppShell, IDisposable
             _ = ServiceControl.StartAsync();
             var live = Live.RunAsync(_closing.Token);
             await Device.LookUpFirstTimeAsync(_closing.Token);
-            await Settings.CheckForUpdateAsync(_closing.Token);
+            await Updates.RunAsync(_closing.Token);
             await live;
         }
         catch (OperationCanceledException) { /* Closing. */ }
@@ -284,6 +289,19 @@ public sealed partial class App : Application, IAppShell, IDisposable
             Log.Error(e);
             return AdminResult.Failed;
         }
+    }
+
+    public async Task InstallAsync(string path, string sha256)
+    {
+        try
+        {
+            // Held open until the installer ends, so that the file Windows asks about is the one that was checked.
+            using var file = await Task.Run(() => UpdatePackage.OpenChecked(path, sha256), _closing.Token);
+            // The installer itself asks for approval. That way it can open the app again as this user, not as the administrator.
+            using var process = Process.Start(new ProcessStartInfo(path, "/SILENT /SUPPRESSMSGBOXES /NORESTART /FROMAPP=1") { UseShellExecute = true });
+            if (process is not null) await process.WaitForExitAsync(_closing.Token);
+        }
+        catch (Win32Exception e) { Log.Error(e); }
     }
 
     public void Restart()

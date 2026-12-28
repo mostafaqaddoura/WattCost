@@ -33,6 +33,7 @@ It is useful in other places and situations too:
 - A guided calibration for laptops, which measures what has no sensor of its own
 - Counts while plugged in and stops on battery
 - Starts with Windows and stays beside the clock
+- Updates itself when you choose **Update now**, and downloads only the files that changed
 - English and Arabic, with a right-to-left layout, in light and dark themes
 
 | Reports | Alerts |
@@ -109,13 +110,21 @@ values on **My device** belong to the device, so they are shared.
 
 Usage stays on the device, in `C:\ProgramData\WattCost`. The service shows each Windows user only their own usage.
 Seeing another profile needs administrator approval. Two requests go out: the laptop's brand or screen size to
-data.energystar.gov, and a version check to GitHub.
+data.energystar.gov, and a version check to GitHub once a day. An update is downloaded from GitHub only when you choose
+**Update now**.
 
 ## Install
 
 Download the setup program from [Releases](https://github.com/mostafaqaddoura/WattCost/releases/latest). It is not signed with a paid certificate, so Windows shows an
 "unknown publisher" warning. Compare the file with `SHA256SUMS.txt` if you want to be sure. It needs 64-bit Windows 10
 version 1809 or later, installs a service named WattCost, and adds the PawnIO driver if it is missing.
+
+### Updates
+
+WattCost looks for a new version once a day. **Update now** downloads it, checks it and installs it after Windows asks for
+your approval. The records and settings stay. Usually only the changed files are downloaded, a small part of the full
+setup. When the installed files are older than the small update covers, it takes the full setup instead. Versions before
+1.3.0 don't have this, so they need the setup program one last time.
 
 ## Build
 
